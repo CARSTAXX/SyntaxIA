@@ -1,24 +1,64 @@
-import logo from './logo.svg';
-import './App.css';
+
+import React from 'react';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate
+} from 'react-router-dom';
+
+// Componentes existentes
+import Index from './components/Index';
+import Login from './components/Login';
+import Register from './components/Register';
+import Dashboard from './components/Dashboard';
+
+// NASA Explorer
+import NasaExplorer from './pages/NasaExplorer';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+
+        {/* Landing Page */}
+        <Route
+          path="/"
+          element={<Index />}
+        />
+
+        {/* Inicio de sesión */}
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        {/* Registro */}
+        <Route
+          path="/register"
+          element={<Register />}
+        />
+
+        {/* Dashboard de SyntaxIA */}
+        <Route
+          path="/dashboard"
+          element={<Dashboard />}
+        />
+
+        {/* NASA Explorer */}
+        <Route
+          path="/nasa"
+          element={<NasaExplorer />}
+        />
+
+        {/* Rutas desconocidas */}
+        <Route
+          path="*"
+          element={<Navigate to="/" />}
+        />
+
+      </Routes>
+    </Router>
   );
 }
 

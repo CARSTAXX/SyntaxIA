@@ -1,0 +1,135 @@
+
+/* ============================================================
+   NASA EARTH HERO - SYNTAXIA
+   ============================================================ */
+
+.nasa-earth-scene {
+  position: relative;
+  width: min(100%, 580px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.nasa-earth-orbit {
+  position: absolute;
+  inset: 5%;
+  border: 1px solid rgba(105, 180, 255, 0.15);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.nasa-earth-orbit::before {
+  content: "";
+  position: absolute;
+  top: 14%;
+  left: 14%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #80dfff;
+  box-shadow: 0 0 18px #28aaff;
+}
+
+.nasa-earth-container {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 35px rgba(0, 115, 255, 0.2));
+}
+
+.nasa-earth-atmosphere {
+  position: absolute;
+  inset: -2%;
+  z-index: 1;
+  border-radius: 50%;
+  box-shadow:
+    0 0 20px rgba(54, 169, 255, 0.7),
+    0 0 65px rgba(0, 115, 255, 0.35),
+    inset 0 0 22px rgba(92, 198, 255, 0.45);
+}
+
+.nasa-earth-globe {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+
+background-image: url("../assets/earth-texture.png");
+
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: 0% center;
+
+  box-shadow:
+    inset -45px -18px 65px rgba(0, 0, 0, 0.65),
+    inset 18px 12px 40px rgba(83, 192, 255, 0.3);
+}
+
+.nasa-earth-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 50%;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(0, 3, 13, 0.1) 45%,
+    rgba(0, 3, 13, 0.83) 90%
+  );
+}
+
+.nasa-earth-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 25% 24%,
+    rgba(175, 230, 255, 0.22),
+    transparent 55%
+  );
+}
+
+.nasa-earth-caption {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #9fc9e6;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.nasa-earth-caption-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00d5ff;
+  box-shadow: 0 0 12px #00d5ff;
+}
+
+@media (max-width: 768px) {
+  .nasa-earth-scene {
+    width: min(100%, 420px);
+  }
+
+  .nasa-earth-caption {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nasa-earth-orbit,
+  .nasa-earth-globe {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,115 @@
+
+.nasa-space-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #08152e 0%,
+      #030713 50%,
+      #02040c 100%
+    );
+}
+
+.nasa-nebula {
+  position: absolute;
+  width: 65vw;
+  height: 65vw;
+  min-width: 500px;
+  min-height: 500px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.25;
+  animation: nasa-nebula-float 25s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.nasa-nebula-blue {
+  top: -30%;
+  left: -20%;
+  background: radial-gradient(
+    circle,
+    #0077ff 0%,
+    #003b9b 40%,
+    transparent 70%
+  );
+}
+
+.nasa-nebula-purple {
+  top: 10%;
+  right: -25%;
+  background: radial-gradient(
+    circle,
+    #7335ff 0%,
+    #341079 45%,
+    transparent 70%
+  );
+  animation-delay: -8s;
+}
+
+.nasa-nebula-cyan {
+  bottom: -45%;
+  left: 20%;
+  background: radial-gradient(
+    circle,
+    #00d9ff 0%,
+    #004b7a 45%,
+    transparent 70%
+  );
+  animation-delay: -15s;
+}
+
+.nasa-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.nasa-star {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 5px rgba(255,255,255,0.9),
+    0 0 12px rgba(100,180,255,0.5);
+}
+
+.nasa-space-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 20%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+}
+
+@keyframes nasa-nebula-float {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.1);
+  }
+
+  100% {
+    transform: translate3d(-2%, 7%, 0) scale(1.05);
+  }
+}
+
+@media (max-width: 768px) {
+  .nasa-nebula {
+    filter: blur(80px);
+    opacity: 0.18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nasa-nebula {
+    animation: none;
+  }
+}
