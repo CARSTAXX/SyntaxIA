@@ -1,3 +1,4 @@
+
 import React, {
   useEffect,
   useState
@@ -7,6 +8,7 @@ import "../styles/Dashboard.css";
 
 import Memberships from "./Memberships";
 
+import AppShell from "./layout/AppShell";
 import CreateProjectModal from "./dashboard/CreateProjectModal";
 import Sidebar from "./dashboard/Sidebar";
 import ChatMessage from "./dashboard/ChatMessage";
@@ -223,11 +225,9 @@ const Dashboard = () => {
     const newProject =
       await addProject(name);
 
-
     if (!newProject) {
       return;
     }
-
 
     setCurrentProjectId(
       newProject.id
@@ -247,7 +247,6 @@ const Dashboard = () => {
 
     clearChat();
 
-
     /*
      * Conservamos el comportamiento actual:
      * al crear un proyecto también se crea
@@ -258,7 +257,6 @@ const Dashboard = () => {
       await createChat(
         newProject.id
       );
-
 
     if (data?.success) {
 
@@ -289,14 +287,12 @@ const Dashboard = () => {
       null
     );
 
-
     try {
 
       const data =
         await getProjectChat(
           proj.id
         );
-
 
       if (
         data.success &&
@@ -306,7 +302,6 @@ const Dashboard = () => {
         setCurrentChatId(
           data.chat.id
         );
-
 
         await loadMessages(
           data.chat.id
@@ -318,7 +313,6 @@ const Dashboard = () => {
           await createChat(
             proj.id
           );
-
 
         if (newChat?.success) {
 
@@ -364,7 +358,6 @@ const Dashboard = () => {
       null
     );
 
-
     await loadMessages(
       chat.id
     );
@@ -386,7 +379,6 @@ const Dashboard = () => {
         chat.title || ""
       );
 
-
     if (
       !nuevoNombre ||
       !nuevoNombre.trim()
@@ -394,13 +386,11 @@ const Dashboard = () => {
       return;
     }
 
-
     const success =
       await updateChatName(
         chat.id,
         nuevoNombre.trim()
       );
-
 
     if (success) {
 
@@ -429,18 +419,15 @@ const Dashboard = () => {
       return;
     }
 
-
     const success =
       await moveChatToProject(
         chat.id,
         project.id
       );
 
-
     if (!success) {
       return;
     }
-
 
     if (
       Number(currentChatId) ===
@@ -452,7 +439,6 @@ const Dashboard = () => {
       );
 
     }
-
 
     setOpenChatMenuId(
       null
@@ -507,22 +493,18 @@ const Dashboard = () => {
       return;
     }
 
-
     const success =
       await removeChat(
         chat.id
       );
 
-
     if (!success) {
       return;
     }
 
-
     setOpenChatMenuId(
       null
     );
-
 
     if (
       Number(currentChatId) ===
@@ -564,17 +546,14 @@ const Dashboard = () => {
       return;
     }
 
-
     const success =
       await removeProject(
         id
       );
 
-
     if (!success) {
       return;
     }
-
 
     setView(
       "landing"
@@ -598,7 +577,6 @@ const Dashboard = () => {
       null
     );
 
-
     await loadChatHistory();
 
   };
@@ -617,7 +595,6 @@ const Dashboard = () => {
         "Nuevo nombre del proyecto:"
       );
 
-
     if (
       !nuevoNombre ||
       !nuevoNombre.trim()
@@ -625,17 +602,14 @@ const Dashboard = () => {
       return;
     }
 
-
     const cleanName =
       nuevoNombre.trim();
-
 
     const success =
       await updateProjectName(
         id,
         cleanName
       );
-
 
     if (success) {
 
@@ -651,25 +625,135 @@ const Dashboard = () => {
 
 
   // ==========================================================
-  // RENDER
+  // SIDEBAR COMPONENT
+  // ==========================================================
+
+  const sidebarContent = (
+
+    <Sidebar
+      isSidebarOpen={
+        isSidebarOpen
+      }
+
+      onToggleSidebar={
+        toggleSidebar
+      }
+
+      onNewChat={
+        handleNewChat
+      }
+
+      onOpenCreateProject={() =>
+        setModalOpen(true)
+      }
+
+      projects={
+        projects
+      }
+
+      onOpenProject={
+        openProject
+      }
+
+      openMenuId={
+        openMenuId
+      }
+
+      setOpenMenuId={
+        setOpenMenuId
+      }
+
+      onRenameProject={
+        handleRenameProject
+      }
+
+      onDeleteProject={
+        handleDeleteProject
+      }
+
+      chats={
+        chats
+      }
+
+      currentChatId={
+        currentChatId
+      }
+
+      openChatMenuId={
+        openChatMenuId
+      }
+
+      setOpenChatMenuId={
+        setOpenChatMenuId
+      }
+
+      onOpenChat={
+        handleOpenChat
+      }
+
+      onRenameChat={
+        handleRenameChat
+      }
+
+      onMoveChat={
+        handleMoveChat
+      }
+
+      onCreateProjectForChat={
+        handleCreateProjectForChat
+      }
+
+      onDeleteChat={
+        handleDeleteChat
+      }
+
+      isLoadingHistory={
+        isLoadingHistory
+      }
+
+      user={
+        user
+      }
+    />
+
+  );
+
+
+  // ==========================================================
+  // HEADER COMPONENT
+  // ==========================================================
+
+  const headerContent = (
+
+    <DashboardHeader
+      isSidebarOpen={
+        isSidebarOpen
+      }
+
+      onToggleSidebar={
+        toggleSidebar
+      }
+
+      onOpenMemberships={() =>
+        setView("memberships")
+      }
+    />
+
+  );
+
+
+  // ==========================================================
+  // RENDER — APP SHELL
   // ==========================================================
 
   return (
 
-    <div
-      className={`syntaxia-container ${
-        isSidebarOpen
-          ? "sidebar-open"
-          : "sidebar-closed"
-      }`}
-    >
-
-      {/* =====================================================
-          MODAL
-      ===================================================== */}
+    <>
 
       <CreateProjectModal
-        isOpen={isModalOpen}
+        isOpen={
+          isModalOpen
+        }
 
         onClose={() =>
           setModalOpen(false)
@@ -680,118 +764,19 @@ const Dashboard = () => {
         }
       />
 
-
-      {/* =====================================================
-          SIDEBAR
-      ===================================================== */}
-
-      <Sidebar
+      <AppShell
         isSidebarOpen={
           isSidebarOpen
         }
 
-        onToggleSidebar={
-          toggleSidebar
+        sidebar={
+          sidebarContent
         }
 
-        onNewChat={
-          handleNewChat
+        header={
+          headerContent
         }
-
-        onOpenCreateProject={() =>
-          setModalOpen(true)
-        }
-
-        projects={
-          projects
-        }
-
-        onOpenProject={
-          openProject
-        }
-
-        openMenuId={
-          openMenuId
-        }
-
-        setOpenMenuId={
-          setOpenMenuId
-        }
-
-        onRenameProject={
-          handleRenameProject
-        }
-
-        onDeleteProject={
-          handleDeleteProject
-        }
-
-        chats={
-          chats
-        }
-
-        currentChatId={
-          currentChatId
-        }
-
-        openChatMenuId={
-          openChatMenuId
-        }
-
-        setOpenChatMenuId={
-          setOpenChatMenuId
-        }
-
-        onOpenChat={
-          handleOpenChat
-        }
-
-        onRenameChat={
-          handleRenameChat
-        }
-
-        onMoveChat={
-          handleMoveChat
-        }
-
-        onCreateProjectForChat={
-          handleCreateProjectForChat
-        }
-
-        onDeleteChat={
-          handleDeleteChat
-        }
-
-        isLoadingHistory={
-          isLoadingHistory
-        }
-
-        user={
-          user
-        }
-      />
-
-
-      {/* =====================================================
-          MAIN
-      ===================================================== */}
-
-      <main className="syntaxia-main">
-
-        <DashboardHeader
-          isSidebarOpen={
-            isSidebarOpen
-          }
-
-          onToggleSidebar={
-            toggleSidebar
-          }
-
-          onOpenMemberships={() =>
-            setView("memberships")
-          }
-        />
-
+      >
 
         {view === "memberships" ? (
 
@@ -822,7 +807,6 @@ const Dashboard = () => {
                 }
               />
 
-
               {chatMessages.map(
                 (message, index) => (
 
@@ -833,7 +817,6 @@ const Dashboard = () => {
 
                 )
               )}
-
 
               {isLoading && (
 
@@ -848,7 +831,6 @@ const Dashboard = () => {
               )}
 
             </div>
-
 
             <ChatInput
               inputMessage={
@@ -880,9 +862,9 @@ const Dashboard = () => {
 
         )}
 
-      </main>
+      </AppShell>
 
-    </div>
+    </>
 
   );
 

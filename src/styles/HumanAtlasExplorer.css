@@ -1,0 +1,1103 @@
+/* ==========================================================
+   SYNTAXIA — ATLAS HUMANO 3D
+   DISEÑO MÉDICO PROFESIONAL
+   COLOR PRINCIPAL: #123E52
+   BODYParts3D — ATLAS ANATÓMICO REAL
+========================================================== */
+
+/* ==========================================================
+   1. VARIABLES Y ESTRUCTURA PRINCIPAL
+========================================================== */
+
+.human-atlas {
+  --medical-white: #f6fbfa;
+  --medical-ice: #dcefee;
+  --medical-blue: #123e52;
+  --medical-blue-dark: #0b2d3d;
+  --medical-teal: #087f8c;
+  --medical-green: #17a88b;
+  --medical-text: #123e52;
+  --medical-muted: #698b98;
+  --medical-border: #d7e8e9;
+  --medical-surface: #ffffff;
+  --medical-shadow: 0 12px 35px rgba(18, 62, 82, 0.08);
+
+  min-height: 100vh;
+  width: 100%;
+
+  background:
+    radial-gradient(
+      circle at 20% 10%,
+      rgba(8, 127, 140, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(23, 168, 139, 0.07),
+      transparent 30%
+    ),
+    #f6fbfa;
+
+  color: var(--medical-text);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.human-atlas *,
+.human-atlas *::before,
+.human-atlas *::after {
+  box-sizing: border-box;
+}
+
+.human-atlas button,
+.human-atlas input {
+  font: inherit;
+}
+
+.human-atlas button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.human-atlas button:focus-visible,
+.human-atlas input:focus-visible {
+  outline: 3px solid rgba(8, 127, 140, 0.3);
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   2. HEADER PRINCIPAL
+========================================================== */
+
+.human-atlas-header {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  min-height: 82px;
+  padding: 16px 34px;
+
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--medical-border);
+
+  box-shadow: 0 4px 22px rgba(18, 62, 82, 0.04);
+  backdrop-filter: blur(18px);
+}
+
+.human-atlas-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 17px;
+
+  border: 1px solid var(--medical-border);
+  border-radius: 12px;
+
+  background: #ffffff;
+  color: var(--medical-blue);
+
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.human-atlas-back:hover {
+  background: var(--medical-ice);
+  transform: translateX(-3px);
+  box-shadow: 0 5px 15px rgba(18, 62, 82, 0.08);
+}
+
+.human-atlas-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  color: var(--medical-blue);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.human-atlas-brand svg {
+  color: var(--medical-teal);
+}
+
+.human-atlas-brand strong {
+  color: var(--medical-teal);
+  font-weight: 700;
+}
+
+.human-atlas-phase {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 10px 15px;
+
+  border: 1px solid rgba(23, 168, 139, 0.2);
+  border-radius: 999px;
+
+  background: rgba(23, 168, 139, 0.08);
+  color: var(--medical-blue);
+
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.human-atlas-status-dot {
+  width: 9px;
+  height: 9px;
+
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--medical-green);
+
+  box-shadow: 0 0 0 5px rgba(23, 168, 139, 0.1);
+  animation: atlasStatusPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes atlasStatusPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(23, 168, 139, 0.12);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(23, 168, 139, 0.03);
+  }
+}
+
+/* ==========================================================
+   3. DISTRIBUCIÓN PRINCIPAL
+========================================================== */
+
+.human-atlas-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+
+  align-items: start;
+  gap: 24px;
+
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 26px;
+}
+
+.human-atlas-viewport {
+  position: relative;
+  min-width: 0;
+
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--medical-border);
+  border-radius: 25px;
+
+  box-shadow: var(--medical-shadow);
+}
+
+/* ==========================================================
+   4. INTRODUCCIÓN DEL ATLAS
+========================================================== */
+
+.human-atlas-intro {
+  position: relative;
+  z-index: 2;
+
+  padding: 30px 32px 12px;
+}
+
+.human-atlas-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--medical-teal);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.human-atlas-intro h1 {
+  margin: 13px 0 12px;
+
+  color: var(--medical-blue);
+  font-size: clamp(27px, 3vw, 43px);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -1.5px;
+}
+
+.human-atlas-intro h1 span {
+  color: var(--medical-teal);
+}
+
+.human-atlas-intro p {
+  max-width: 600px;
+  margin: 0;
+
+  color: var(--medical-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ==========================================================
+   5. AVISO DE MODELOS REALES
+========================================================== */
+
+.human-atlas .atlas-model-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin: 16px 30px 5px;
+  padding: 13px 16px;
+
+  background: #eef8f8;
+  border: 1px solid #cce5e7;
+  border-radius: 13px;
+
+  color: var(--medical-blue);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.human-atlas .atlas-model-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--medical-teal);
+}
+
+.human-atlas .atlas-model-notice.error {
+  background: #fff4f4;
+  border-color: #efcccc;
+  color: #a23b3b;
+}
+
+/* ==========================================================
+   6. VISOR ANATÓMICO 3D
+========================================================== */
+
+.human-atlas-canvas {
+  position: relative;
+
+  width: 100%;
+  height: min(62vh, 650px);
+  min-height: 440px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(8, 127, 140, 0.075),
+      transparent 55%
+    ),
+    linear-gradient(
+      rgba(18, 62, 82, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(18, 62, 82, 0.035) 1px,
+      transparent 1px
+    ),
+    #f8fcfc;
+
+  background-size:
+    auto,
+    34px 34px,
+    34px 34px,
+    auto;
+
+  border-top: 1px solid rgba(215, 232, 233, 0.55);
+  border-bottom: 1px solid var(--medical-border);
+}
+
+.human-atlas-canvas::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at center,
+      transparent 25%,
+      rgba(246, 251, 250, 0.4) 100%
+    );
+}
+
+.human-atlas-canvas canvas {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  cursor: grab;
+  touch-action: none;
+}
+
+.human-atlas-canvas canvas:active {
+  cursor: grabbing;
+}
+
+/* ==========================================================
+   7. PANTALLA DE CARGA
+========================================================== */
+
+.atlas-loading-models,
+.atlas-loading-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  color: var(--medical-blue);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.atlas-loading-models {
+  width: 240px;
+  padding: 23px;
+
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--medical-border);
+  border-radius: 17px;
+
+  box-shadow: var(--medical-shadow);
+}
+
+.atlas-loading-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+
+  background: rgba(246, 251, 250, 0.9);
+}
+
+.atlas-loading-models svg,
+.atlas-loading-overlay svg {
+  color: var(--medical-teal);
+  animation: atlasScannerPulse 2s ease-in-out infinite;
+}
+
+@keyframes atlasScannerPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* ==========================================================
+   8. CONTROLES DE CAPAS ANATÓMICAS
+========================================================== */
+
+.atlas-layer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+
+  padding: 18px 25px 10px;
+}
+
+.atlas-layer-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 39px;
+  padding: 9px 14px;
+
+  background: #ffffff;
+  border: 1px solid #c9dfe2;
+  border-radius: 999px;
+
+  color: var(--medical-blue);
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.atlas-layer-controls button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--medical-teal);
+
+  box-shadow: 0 7px 18px rgba(18, 62, 82, 0.1);
+}
+
+.atlas-layer-controls button.active {
+  background: var(--medical-blue);
+  border-color: var(--medical-blue);
+  color: #ffffff;
+}
+
+.atlas-layer-controls button.active svg {
+  color: #76e3d1;
+}
+
+.atlas-layer-controls button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.atlas-layer-controls button small {
+  font-size: 9px;
+  font-weight: 500;
+}
+
+/* ==========================================================
+   9. BARRA DE HERRAMIENTAS
+========================================================== */
+
+.human-atlas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding: 12px 25px 20px;
+}
+
+.human-atlas-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 42px;
+  padding: 11px 15px;
+
+  background: #f4faf9;
+  border: 1px solid var(--medical-border);
+  border-radius: 12px;
+
+  color: var(--medical-blue);
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.human-atlas-toolbar button:hover {
+  background: var(--medical-ice);
+  border-color: var(--medical-teal);
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 16px rgba(18, 62, 82, 0.08);
+}
+
+.human-atlas-toolbar button svg {
+  color: var(--medical-teal);
+}
+
+/* ==========================================================
+   10. AVISO EDUCATIVO
+========================================================== */
+
+.human-atlas-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin: 0 25px 24px;
+  padding: 14px 16px;
+
+  background: rgba(8, 127, 140, 0.055);
+  border: 1px solid rgba(8, 127, 140, 0.13);
+  border-radius: 12px;
+
+  color: #557785;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.human-atlas-disclaimer svg {
+  flex-shrink: 0;
+  color: var(--medical-green);
+}
+
+/* ==========================================================
+   11. PANEL LATERAL
+========================================================== */
+
+.human-atlas-panel {
+  position: sticky;
+  top: 22px;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  max-height: calc(100vh - 44px);
+  overflow-y: auto;
+
+  padding: 25px;
+
+  background: #ffffff;
+  border: 1px solid var(--medical-border);
+  border-radius: 23px;
+
+  box-shadow: var(--medical-shadow);
+  scrollbar-width: thin;
+  scrollbar-color: #bfdcde transparent;
+}
+
+.human-atlas-panel-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 13px 0 9px;
+
+  color: var(--medical-blue);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.human-atlas-panel-heading h2 svg {
+  color: var(--medical-teal);
+}
+
+.human-atlas-panel-heading p {
+  margin: 0;
+
+  color: var(--medical-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* ==========================================================
+   12. BUSCADOR ANATÓMICO
+========================================================== */
+
+.atlas-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 46px;
+  margin: 20px 0 14px;
+  padding: 10px 14px;
+
+  background: #f8fcfc;
+  border: 1px solid var(--medical-border);
+  border-radius: 12px;
+
+  color: var(--medical-teal);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.atlas-search:focus-within {
+  border-color: var(--medical-teal);
+  box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.09);
+}
+
+.atlas-search input {
+  flex: 1;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: var(--medical-blue);
+  font-size: 12px;
+}
+
+.atlas-search input::placeholder {
+  color: #8ba7b0;
+}
+
+/* ==========================================================
+   13. LISTA DE ESTRUCTURAS
+========================================================== */
+
+.atlas-structure-list,
+.human-atlas-organ-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  max-height: 275px;
+  overflow-y: auto;
+
+  padding: 2px 4px 3px 0;
+  margin: 0 0 18px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c4dedf transparent;
+}
+
+.atlas-structure-list button,
+.human-atlas-organ-list button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+
+  width: 100%;
+  padding: 13px 15px;
+
+  background: #ffffff;
+  border: 1px solid var(--medical-border);
+  border-radius: 12px;
+
+  color: var(--medical-blue);
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.atlas-structure-list button:hover,
+.human-atlas-organ-list button:hover {
+  background: #f1f9f8;
+  border-color: var(--medical-teal);
+  transform: translateX(3px);
+}
+
+.atlas-structure-list button.active,
+.human-atlas-organ-list button.active {
+  background: #e4f4f1;
+  border-color: var(--medical-teal);
+  box-shadow: inset 3px 0 0 var(--medical-teal);
+}
+
+.atlas-structure-name {
+  color: var(--medical-blue);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.atlas-structure-list button small {
+  color: var(--medical-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.human-atlas-organ-arrow {
+  color: var(--medical-teal);
+}
+
+/* ==========================================================
+   14. INFORMACIÓN DEL ÓRGANO SELECCIONADO
+========================================================== */
+
+.human-atlas-info {
+  margin-top: 4px;
+  padding: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(220, 239, 238, 0.45),
+      rgba(255, 255, 255, 0.9)
+    );
+
+  border: 1px solid var(--medical-border);
+  border-radius: 17px;
+}
+
+.human-atlas-system {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 10px;
+
+  background: rgba(8, 127, 140, 0.1);
+  border-radius: 999px;
+
+  color: var(--medical-teal);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.human-atlas-info h3 {
+  margin: 14px 0 10px;
+
+  color: var(--medical-blue);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.human-atlas-info p {
+  margin: 0;
+
+  color: #557785;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.human-atlas-info ul {
+  margin: 16px 0 0;
+  padding-left: 18px;
+}
+
+.human-atlas-info li {
+  margin-bottom: 9px;
+
+  color: #466675;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.human-atlas-info li::marker {
+  color: var(--medical-teal);
+}
+
+/* ==========================================================
+   15. IDENTIFICADORES ANATÓMICOS
+========================================================== */
+
+.atlas-anatomy-id {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 12px;
+
+  margin-top: 17px;
+  padding: 14px;
+
+  background: #ffffff;
+  border: 1px solid var(--medical-border);
+  border-radius: 12px;
+
+  color: var(--medical-blue);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.atlas-anatomy-id strong {
+  font-weight: 800;
+}
+
+/* ==========================================================
+   16. ESTADO SIN SELECCIÓN
+========================================================== */
+
+.human-atlas-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 120px;
+  padding: 22px 15px;
+
+  background: #f8fcfc;
+  border: 1px dashed #c9dfe2;
+  border-radius: 15px;
+
+  color: var(--medical-muted);
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.human-atlas-empty svg {
+  color: var(--medical-teal);
+  opacity: 0.7;
+}
+
+.human-atlas-empty p {
+  margin: 0;
+}
+
+/* ==========================================================
+   17. PIE DEL PANEL
+========================================================== */
+
+.human-atlas-panel-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 20px;
+  padding-top: 18px;
+
+  border-top: 1px solid var(--medical-border);
+
+  color: var(--medical-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.human-atlas-panel-footer svg {
+  color: var(--medical-green);
+}
+
+/* ==========================================================
+   18. ANIMACIONES DE ENTRADA
+========================================================== */
+
+@keyframes atlasFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes atlasFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.human-atlas-intro {
+  animation: atlasFadeUp 0.6s ease both;
+}
+
+.human-atlas-viewport {
+  animation: atlasFadeIn 0.55s ease both;
+}
+
+.human-atlas-panel {
+  animation: atlasFadeUp 0.65s ease both;
+}
+
+/* ==========================================================
+   19. TABLETS Y PANTALLAS MEDIANAS
+========================================================== */
+
+@media (max-width: 1180px) {
+  .human-atlas-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .human-atlas-panel {
+    padding: 20px;
+  }
+
+  .human-atlas-header {
+    padding: 15px 20px;
+  }
+
+  .human-atlas-intro {
+    padding: 25px 24px 12px;
+  }
+
+  .human-atlas-canvas {
+    min-height: 400px;
+  }
+}
+
+/* ==========================================================
+   20. DISEÑO MÓVIL
+========================================================== */
+
+@media (max-width: 900px) {
+  .human-atlas-layout {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .human-atlas-panel {
+    position: relative;
+    top: auto;
+
+    max-height: none;
+    overflow: visible;
+  }
+
+  .human-atlas-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .human-atlas-brand {
+    order: -1;
+    width: 100%;
+  }
+
+  .human-atlas-phase {
+    font-size: 11px;
+  }
+
+  .human-atlas-canvas {
+    height: 490px;
+  }
+
+  .atlas-structure-list {
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 600px) {
+  .human-atlas-header {
+    min-height: auto;
+    padding: 16px 12px;
+  }
+
+  .human-atlas-brand {
+    font-size: 18px;
+  }
+
+  .human-atlas-back {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .human-atlas-phase {
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+
+  .human-atlas-layout {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .human-atlas-viewport,
+  .human-atlas-panel {
+    border-radius: 17px;
+  }
+
+  .human-atlas-intro {
+    padding: 23px 19px 12px;
+  }
+
+  .human-atlas-intro h1 {
+    font-size: 29px;
+    letter-spacing: -1px;
+  }
+
+  .human-atlas-intro p {
+    font-size: 12px;
+  }
+
+  .atlas-model-notice {
+    margin: 13px 17px 4px;
+    font-size: 11px;
+  }
+
+  .human-atlas-canvas {
+    height: 390px;
+    min-height: 390px;
+  }
+
+  .atlas-layer-controls {
+    gap: 7px;
+    padding: 15px 14px 8px;
+  }
+
+  .atlas-layer-controls button {
+    min-height: 36px;
+    padding: 8px 11px;
+    font-size: 10px;
+  }
+
+  .human-atlas-toolbar {
+    gap: 8px;
+    padding: 10px 14px 16px;
+  }
+
+  .human-atlas-toolbar button {
+    flex: 1 1 auto;
+    min-height: 39px;
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+
+  .human-atlas-disclaimer {
+    margin: 0 14px 17px;
+    font-size: 10px;
+  }
+
+  .human-atlas-panel {
+    padding: 18px;
+  }
+
+  .human-atlas-panel-heading h2 {
+    font-size: 21px;
+  }
+
+  .human-atlas-info {
+    padding: 16px;
+  }
+
+  .human-atlas-info h3 {
+    font-size: 19px;
+  }
+}
+
+/* ==========================================================
+   21. ACCESIBILIDAD
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .human-atlas *,
+  .human-atlas *::before,
+  .human-atlas *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

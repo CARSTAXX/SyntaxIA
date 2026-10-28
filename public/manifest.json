@@ -1,6 +1,8 @@
+
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "SyntaxIA",
+  "name": "SyntaxIA - Plataforma Inteligente",
+  "description": "Plataforma inteligente con asistente de IA, exploración espacial y atlas humano 3D.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -18,8 +20,12 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#123E52",
+  "background_color": "#123E52",
+  "orientation": "any",
+  "lang": "es",
+  "id": "/"
 }
