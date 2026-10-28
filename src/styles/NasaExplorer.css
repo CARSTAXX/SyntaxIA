@@ -628,3 +628,67 @@
     margin-right: auto;
   }
 }
+
+
+/* =========================================
+   BOTÓN SISTEMA SOLAR 3D
+   ========================================= */
+
+.nasa-solar-button {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border: 1px solid rgba(99, 213, 255, 0.75);
+  border-radius: 12px;
+  background: linear-gradient(
+    110deg,
+    rgba(17, 80, 148, 0.95),
+    rgba(77, 39, 155, 0.9)
+  );
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(24, 139, 255, 0.24);
+  overflow: hidden;
+}
+
+.nasa-solar-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  animation: solar-button-shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes solar-button-shine {
+  0%, 60% {
+    transform: translateX(-130%);
+  }
+
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@media (max-width: 650px) {
+  .nasa-solar-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nasa-solar-button::after {
+    animation: none;
+  }
+}

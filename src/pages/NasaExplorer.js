@@ -322,7 +322,32 @@ const NasaExplorer = () => {
             >
               Consultar
               <ArrowRight size={17} />
-            </motion.button>
+            </motion.button>            
+<motion.button
+  type="button"
+  className="nasa-solar-button"
+  onClick={() => navigate("/nasa/solar-system")}
+  whileHover={
+    reduceMotion
+      ? {}
+      : {
+          scale: 1.045,
+          y: -3
+        }
+  }
+  whileTap={
+    reduceMotion
+      ? {}
+      : {
+          scale: 0.96
+        }
+  }
+>
+  <Orbit size={19} />
+  Ver sistema solar 3D
+  <ArrowRight size={17} />
+</motion.button>
+
 
             <motion.button
               type="button"

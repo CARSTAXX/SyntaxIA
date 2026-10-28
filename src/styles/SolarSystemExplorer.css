@@ -1,0 +1,1185 @@
+
+/* ============================================
+   SYNTAXIA - SISTEMA SOLAR 3D
+   ============================================ */
+
+.solar-page {
+  position: relative;
+  min-height: 100vh;
+  height: auto;
+  overflow-x: clip;
+  overflow-y: visible;
+  box-sizing: border-box;
+  color: #f1f7ff;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #10244b 0%,
+    #050b1b 42%,
+    #020613 100%
+  );
+  padding: 20px clamp(16px, 4vw, 60px) 48px;
+}
+
+.solar-page * {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.solar-topbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.solar-topbar button,
+.solar-stage-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(105, 178, 255, 0.35);
+  background: rgba(12, 29, 57, 0.85);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
+}
+
+.solar-topbar button:hover,
+.solar-stage-toolbar button:hover {
+  background: #163b6c;
+  border-color: #62caff;
+  transform: translateY(-2px);
+}
+
+.solar-topbar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #9ad7ff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+}
+
+/* INTRODUCCIÓN */
+
+.solar-intro {
+  max-width: 900px;
+  margin: 60px auto 45px;
+  text-align: center;
+}
+
+.solar-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #74cfff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.solar-intro h1 {
+  font-size: clamp(2.3rem, 5vw, 4.5rem);
+  line-height: 1.12;
+  margin: 18px 0;
+  letter-spacing: -1.5px;
+}
+
+.solar-intro h1 em {
+  font-style: normal;
+  background: linear-gradient(
+    100deg,
+    #ffffff,
+    #68cfff,
+    #a98aff
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.solar-intro p {
+  max-width: 650px;
+  margin: auto;
+  color: #a8bed8;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+/* ESCENARIO 3D */
+
+.solar-universe {
+  position: relative;
+  width: 100%;
+  margin: 0 auto 70px;
+}
+
+.solar-stage {
+  position: relative;
+  width: 100%;
+  height: min(78vh, 790px);
+  min-height: 500px;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid rgba(101, 177, 255, 0.28);
+  background: #020613;
+  box-shadow:
+    0 15px 80px rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(34, 111, 215, 0.1);
+}
+
+/* El Canvas recibe clics y arrastres */
+
+.solar-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.solar-stage canvas:active {
+  cursor: grabbing;
+}
+
+/* INDICACIONES */
+
+.solar-stage-hint {
+  position: absolute;
+  z-index: 3;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(105, 178, 255, 0.28);
+  background: rgba(4, 14, 32, 0.82);
+  color: #a9dcff;
+  font-size: 0.78rem;
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+}
+
+/* BARRA DE CONTROLES */
+
+.solar-stage-toolbar {
+  position: absolute;
+  z-index: 4;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.solar-stage-toolbar > * {
+  pointer-events: auto;
+}
+
+.solar-stage-toolbar > span {
+  padding: 11px 15px;
+  background: rgba(5, 18, 39, 0.88);
+  border: 1px solid #355b85;
+  border-radius: 10px;
+  backdrop-filter: blur(12px);
+}
+
+.solar-stage-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.solar-stage-actions button {
+  background: rgba(5, 18, 39, 0.88);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+/* ETIQUETAS DE PLANETAS */
+
+.solar-planet-label {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(4, 14, 32, 0.76);
+  border: 1px solid rgba(119, 198, 255, 0.25);
+  color: #e6f4ff;
+  font: 700 12px sans-serif;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px #000;
+  pointer-events: none;
+}
+
+/* CARGA */
+
+.solar-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #020613;
+  color: #9cddff;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.solar-loading svg {
+  animation: solar-loading-spin 2s linear infinite;
+}
+
+@keyframes solar-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* INDICADOR DE SCROLL */
+
+.solar-scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  color: #83cfff;
+  font-size: 0.83rem;
+  letter-spacing: 1px;
+  animation:
+    solar-scroll-bounce 2.5s ease-in-out infinite;
+}
+
+@keyframes solar-scroll-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* INFORMACIÓN DEL PLANETA */
+
+.solar-selected-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  max-width: 650px;
+  margin: 0 auto 75px;
+  padding: 20px 24px;
+  border: 1px solid rgba(92, 174, 255, 0.28);
+  border-radius: 18px;
+  background: rgba(11, 28, 56, 0.75);
+}
+
+.solar-selected-info > svg {
+  flex-shrink: 0;
+  color: #7cd9ff;
+}
+
+.solar-selected-info strong {
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.solar-selected-info p {
+  margin: 6px 0 0;
+  color: #abc5e0;
+  line-height: 1.6;
+}
+
+/* HISTORIA */
+
+.solar-story {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+  height: auto;
+  margin: 100px auto 90px;
+  padding: 0 0 20px;
+  visibility: visible;
+}
+
+.solar-story-heading {
+  max-width: 800px;
+  margin: 0 auto 85px;
+  text-align: center;
+  opacity: 1;
+  visibility: visible;
+}
+
+.solar-story-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #7dd5ff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+}
+
+.solar-story-heading h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.solar-story-heading p {
+  color: #9cb7d3;
+  line-height: 1.8;
+}
+
+/* TARJETAS ALTERNADAS */
+
+.solar-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 95px;
+}
+
+.solar-story-card {
+  position: relative;
+  width: min(100%, 780px);
+  padding: clamp(28px, 5vw, 55px);
+  flex-shrink: 0;
+  opacity: 1;
+  visibility: visible;
+  border: 1px solid rgba(99, 187, 255, 0.25);
+  border-radius: 26px;
+  background: linear-gradient(
+    135deg,
+    rgba(21, 58, 113, 0.75),
+    rgba(12, 18, 47, 0.9)
+  );
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+
+.solar-story-card:nth-child(odd) {
+  align-self: flex-start;
+}
+
+.solar-story-card:nth-child(even) {
+  align-self: flex-end;
+}
+
+.solar-story-card:hover {
+  border-color: rgba(110, 211, 255, 0.65);
+  box-shadow: 0 25px 80px rgba(16, 91, 185, 0.17);
+}
+
+.solar-story-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.solar-story-number {
+  color: #72d7ff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.solar-story-category {
+  color: #8daed2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.solar-story-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin-top: 28px;
+  border-radius: 22px;
+  background: rgba(68, 133, 210, 0.14);
+  border: 1px solid rgba(101, 177, 255, 0.25);
+  font-size: 3rem;
+}
+
+.solar-story-card h3 {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  margin: 25px 0 18px;
+  line-height: 1.2;
+}
+
+.solar-story-card > p {
+  color: #b7cce3;
+  line-height: 1.9;
+  font-size: 1.03rem;
+}
+
+.solar-story-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(95, 173, 255, 0.18);
+  background: rgba(4, 16, 37, 0.55);
+  color: #91d8ff;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.solar-story-detail svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* COHETE DECORATIVO */
+
+.solar-spacecraft {
+  position: absolute;
+  right: 8%;
+  top: 1250px;
+  color: #9cddff;
+  filter: drop-shadow(
+    0 0 12px rgba(91, 199, 255, 0.6)
+  );
+  pointer-events: none;
+  animation:
+    solar-rocket-flight 9s ease-in-out infinite;
+}
+
+@keyframes solar-rocket-flight {
+  0% {
+    transform: translate(0, 0) rotate(-35deg);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translate(-45px, -85px) rotate(-25deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-90px, -160px) rotate(-35deg);
+    opacity: 0;
+  }
+}
+
+/* NOTA Y FOOTER */
+
+.solar-disclaimer {
+  max-width: 760px;
+  margin: 50px auto 35px;
+  text-align: center;
+  color: #91a9c4;
+  font-size: 0.83rem;
+  line-height: 1.7;
+}
+
+.solar-footer {
+  padding-top: 35px;
+  border-top: 1px solid rgba(115, 180, 255, 0.16);
+  color: #7799b9;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+  .solar-stage {
+    height: 65vh;
+    min-height: 430px;
+  }
+
+  .solar-story {
+    margin-top: 80px;
+  }
+
+  .solar-story-list {
+    gap: 55px;
+  }
+
+  .solar-story-card {
+    width: min(100%, 720px);
+  }
+
+  .solar-spacecraft {
+    display: none;
+  }
+}
+
+/* MÓVILES */
+
+@media (max-width: 650px) {
+  .solar-page {
+    padding: 16px 12px 36px;
+  }
+
+  .solar-intro {
+    margin: 42px auto 30px;
+  }
+
+  .solar-stage {
+    height: 58vh;
+    min-height: 380px;
+    border-radius: 18px;
+  }
+
+  .solar-stage-hint {
+    top: 10px;
+    left: 10px;
+    padding: 8px 10px;
+    font-size: 0.7rem;
+  }
+
+  .solar-stage-toolbar {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 8px;
+  }
+
+  .solar-stage-toolbar > span {
+    padding: 9px 11px;
+    font-size: 0.76rem;
+  }
+
+  .solar-stage-actions {
+    gap: 6px;
+  }
+
+  .solar-stage-actions button {
+    padding: 9px 10px;
+    font-size: 0.76rem;
+  }
+
+  .solar-universe {
+    margin-bottom: 45px;
+  }
+
+  .solar-selected-info {
+    margin-bottom: 50px;
+  }
+
+  .solar-story {
+    margin: 65px auto 60px;
+  }
+
+  .solar-story-heading {
+    margin-bottom: 45px;
+  }
+
+  .solar-story-list {
+    gap: 35px;
+  }
+
+  .solar-story-card {
+    width: 100%;
+    padding: 26px;
+    align-self: stretch !important;
+  }
+
+  .solar-story-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 2.5rem;
+  }
+
+  .solar-story-detail {
+    padding: 15px;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  .solar-loading svg,
+  .solar-spacecraft,
+  .solar-scroll-indicator {
+    animation: none;
+  }
+
+  .solar-topbar button,
+  .solar-stage-toolbar button,
+  .solar-story-card {
+    transition: none;
+  }
+}
+
+
+/* ============================================
+   MEJORAS VISUALES - SISTEMA SOLAR REALISTA
+   ============================================ */
+
+.solar-stage {
+  background:
+    radial-gradient(
+      ellipse at center,
+      #08172d 0%,
+      #020613 75%
+    );
+}
+
+.solar-stage canvas {
+  display: block;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.solar-stage canvas:active {
+  cursor: grabbing;
+}
+
+.solar-planet-label {
+  border: 1px solid rgba(132, 196, 255, 0.32);
+  background: rgba(3, 13, 30, 0.78);
+  color: #eef8ff;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.solar-stage-hint {
+  pointer-events: none;
+}
+
+.solar-stage-toolbar {
+  pointer-events: none;
+}
+
+.solar-stage-toolbar > *,
+.solar-stage-toolbar button {
+  pointer-events: auto;
+}
+
+.solar-loading {
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   SYNTAXIA — EXPLORACIÓN CINEMATOGRÁFICA
+   Estilos adicionales.
+   No reemplazar los estilos anteriores.
+   ========================================================= */
+
+.solar-stage {
+  position: relative;
+}
+
+/* =========================================================
+   PANEL PRINCIPAL
+   ========================================================= */
+
+.solar-cinematic-panel {
+  --planet-accent: #75b9ff;
+
+  position: absolute;
+  z-index: 30;
+
+  top: 20px;
+  right: 20px;
+  bottom: 86px;
+
+  width: min(375px, calc(100% - 40px));
+
+  display: flex;
+  flex-direction: column;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  padding: 25px;
+
+  color: #f4f8ff;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(13, 27, 53, 0.94),
+      rgba(4, 11, 27, 0.93)
+    );
+
+  border: 1px solid rgba(134, 181, 255, 0.19);
+  border-radius: 22px;
+
+  box-shadow:
+    0 24px 85px rgba(0, 0, 0, 0.42),
+    0 0 55px rgba(23, 77, 143, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    rgba(113, 168, 230, 0.35)
+    transparent;
+}
+
+.solar-cinematic-panel::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--planet-accent),
+    transparent
+  );
+
+  opacity: 0.7;
+}
+
+.solar-cinematic-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.solar-cinematic-panel::-webkit-scrollbar-thumb {
+  background: rgba(113, 168, 230, 0.35);
+  border-radius: 10px;
+}
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+.solar-cinematic-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 22px;
+}
+
+.solar-cinematic-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #9ccfff;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.solar-cinematic-kicker svg {
+  color: var(--planet-accent);
+}
+
+.solar-cinematic-close {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 35px;
+  height: 35px;
+
+  padding: 0;
+
+  color: #dceaff;
+  background: rgba(255, 255, 255, 0.065);
+
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 11px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.solar-cinematic-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: rotate(90deg);
+}
+
+.solar-cinematic-overline {
+  margin-bottom: 9px;
+
+  color: #708dab;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.solar-cinematic-panel h2 {
+  margin: 0 0 10px;
+
+  color: #fff;
+
+  font-size: clamp(30px, 3.3vw, 46px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+
+  text-shadow:
+    0 0 28px rgba(111, 164, 255, 0.12);
+}
+
+.solar-cinematic-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #b2c8e2;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.solar-cinematic-dot {
+  width: 7px;
+  height: 7px;
+
+  background: var(--planet-accent);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 12px var(--planet-accent);
+}
+
+/* =========================================================
+   DESCRIPCIÓN
+   ========================================================= */
+
+.solar-cinematic-description {
+  margin: 21px 0 24px;
+
+  color: #bdcbe0;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.solar-cinematic-section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 12px;
+
+  color: #a5bddd;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.solar-cinematic-section-label svg {
+  color: var(--planet-accent);
+}
+
+/* =========================================================
+   ESTADÍSTICAS
+   ========================================================= */
+
+.solar-cinematic-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.solar-cinematic-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+  padding: 14px 13px;
+
+  background: rgba(255, 255, 255, 0.045);
+
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 13px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.solar-cinematic-stat:hover {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(140, 190, 255, 0.2);
+}
+
+.solar-cinematic-stat span {
+  color: #8da7c6;
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.solar-cinematic-stat strong {
+  color: #f7fbff;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   DATO CURIOSO
+   ========================================================= */
+
+.solar-cinematic-fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-top: 17px;
+  padding: 16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(36, 112, 198, 0.14),
+      rgba(13, 39, 78, 0.18)
+    );
+
+  border: 1px solid rgba(96, 165, 250, 0.17);
+  border-radius: 14px;
+}
+
+.solar-cinematic-fact > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--planet-accent);
+}
+
+.solar-cinematic-fact strong {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #e4f1ff;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.solar-cinematic-fact p {
+  margin: 0;
+
+  color: #b7d1ec;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   BOTÓN DE REGRESO
+   ========================================================= */
+
+.solar-cinematic-return {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+
+  margin-top: 19px;
+  padding: 14px 16px;
+
+  color: #fff;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2465d7,
+      #438de8
+    );
+
+  border: 1px solid rgba(180, 216, 255, 0.2);
+  border-radius: 12px;
+
+  box-shadow:
+    0 9px 26px rgba(27, 96, 211, 0.23);
+
+  cursor: pointer;
+}
+
+.solar-cinematic-return:hover {
+  filter: brightness(1.1);
+}
+
+.solar-cinematic-footnote {
+  margin: 13px 0 0;
+
+  color: #7288a5;
+
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* =========================================================
+   BOTÓN VISTA GENERAL
+   ========================================================= */
+
+.solar-toolbar-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #e8f3ff !important;
+
+  background:
+    rgba(46, 112, 202, 0.23) !important;
+
+  border-color:
+    rgba(116, 174, 255, 0.3) !important;
+}
+
+.solar-toolbar-return:hover {
+  background:
+    rgba(46, 112, 202, 0.4) !important;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .solar-cinematic-panel {
+    top: 15px;
+    right: 15px;
+    bottom: 80px;
+
+    width: min(330px, calc(100% - 30px));
+    padding: 20px;
+  }
+
+  .solar-cinematic-panel h2 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 600px) {
+  .solar-cinematic-panel {
+    top: 10px;
+    right: 10px;
+    bottom: 85px;
+
+    width: min(290px, calc(100% - 20px));
+
+    padding: 15px;
+
+    border-radius: 15px;
+  }
+
+  .solar-cinematic-panel-header {
+    margin-bottom: 14px;
+  }
+
+  .solar-cinematic-kicker {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .solar-cinematic-panel h2 {
+    font-size: 29px;
+  }
+
+  .solar-cinematic-description {
+    margin: 13px 0 16px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .solar-cinematic-stats {
+    gap: 7px;
+  }
+
+  .solar-cinematic-stat {
+    gap: 5px;
+    padding: 10px;
+  }
+
+  .solar-cinematic-stat span {
+    font-size: 9px;
+  }
+
+  .solar-cinematic-stat strong {
+    font-size: 10px;
+  }
+
+  .solar-cinematic-fact {
+    gap: 8px;
+    padding: 11px;
+  }
+
+  .solar-cinematic-fact p {
+    font-size: 10px;
+  }
+
+  .solar-cinematic-return {
+    padding: 11px;
+    font-size: 11px;
+  }
+
+  .solar-toolbar-return {
+    font-size: 11px;
+  }
+}
+
+/* =========================================================
+   ACCESIBILIDAD
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .solar-cinematic-close,
+  .solar-cinematic-stat,
+  .solar-cinematic-return {
+    transition: none;
+  }
+}

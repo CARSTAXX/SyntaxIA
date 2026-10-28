@@ -1,0 +1,236 @@
+[
+  {
+    "id": "FJ3145",
+    "nombre": "Riñón izquierdo",
+    "nombreOriginal": "Left kidney",
+    "fma": "FMA7205",
+    "capa": "organos",
+    "color": "#A44A5D",
+    "url": "/models/human/FJ3145.glb"
+  },
+  {
+    "id": "FJ3147",
+    "nombre": "Riñón derecho",
+    "nombreOriginal": "Right kidney",
+    "fma": "FMA7204",
+    "capa": "organos",
+    "color": "#A44A5D",
+    "url": "/models/human/FJ3147.glb"
+  },
+  {
+    "id": "FJ3259",
+    "nombre": "Fémur izquierdo",
+    "nombreOriginal": "Left femur",
+    "fma": "FMA24475",
+    "capa": "esqueleto",
+    "color": "#E8DDD0",
+    "url": "/models/human/FJ3259.glb"
+  },
+  {
+    "id": "FJ3365",
+    "nombre": "Fémur derecho",
+    "nombreOriginal": "Right femur",
+    "fma": "FMA24474",
+    "capa": "esqueleto",
+    "color": "#E8DDD0",
+    "url": "/models/human/FJ3365.glb"
+  },
+  {
+    "id": "FJ3178",
+    "nombre": "Cuerpo del esternón",
+    "nombreOriginal": "Body of sternum",
+    "fma": "FMA7487",
+    "capa": "esqueleto",
+    "color": "#E8DDD0",
+    "url": "/models/human/FJ3178.glb"
+  },
+  {
+    "id": "FJ3237",
+    "nombre": "Clavícula izquierda",
+    "nombreOriginal": "Left clavicle",
+    "fma": "FMA13323",
+    "capa": "esqueleto",
+    "color": "#E8DDD0",
+    "url": "/models/human/FJ3237.glb"
+  },
+  {
+    "id": "FJ3362",
+    "nombre": "Clavícula derecha",
+    "nombreOriginal": "Right clavicle",
+    "fma": "FMA13322",
+    "capa": "esqueleto",
+    "color": "#E8DDD0",
+    "url": "/models/human/FJ3362.glb"
+  },
+  {
+    "id": "FJ3262",
+    "nombre": "Húmero izquierdo",
+    "nombreOriginal": "Left humerus",
+    "fma": "FMA23131",
+    "capa": "esqueleto",
+    "color": "#E8DDD0",
+    "url": "/models/human/FJ3262.glb"
+  },
+  {
+    "id": "FJ3368",
+    "nombre": "Húmero derecho",
+    "nombreOriginal": "Right humerus",
+    "fma": "FMA23130",
+    "capa": "esqueleto",
+    "color": "#E8DDD0",
+    "url": "/models/human/FJ3368.glb"
+  },
+  {
+    "id": "FJ3289",
+    "nombre": "Mandíbula",
+    "nombreOriginal": "Mandible",
+    "fma": "FMA52748",
+    "capa": "esqueleto",
+    "color": "#E8DDD0",
+    "url": "/models/human/FJ3289.glb"
+  },
+  {
+    "id": "FJ2564",
+    "nombre": "Estómago",
+    "nombreOriginal": "Stomach",
+    "fma": "FMA7148",
+    "capa": "organos",
+    "color": "#C77B87",
+    "url": "/models/human/FJ2564.glb"
+  },
+  {
+    "id": "FJ2816",
+    "nombre": "Lóbulo caudado del hígado",
+    "nombreOriginal": "Caudate lobe of liver",
+    "fma": "FMA13365",
+    "capa": "organos",
+    "color": "#A55A55",
+    "url": "/models/human/FJ2816.glb"
+  },
+  {
+    "id": "FJ1895",
+    "nombre": "Páncreas",
+    "nombreOriginal": "Pancreas",
+    "fma": "FMA7198",
+    "capa": "organos",
+    "color": "#E4B86C",
+    "url": "/models/human/FJ1895.glb"
+  },
+  {
+    "id": "FJ2817",
+    "nombre": "Vesícula biliar",
+    "nombreOriginal": "Gallbladder",
+    "fma": "FMA7202",
+    "capa": "organos",
+    "color": "#65A66A",
+    "url": "/models/human/FJ2817.glb"
+  },
+  {
+    "id": "FJ2573",
+    "nombre": "Duodeno",
+    "nombreOriginal": "Duodenum",
+    "fma": "FMA7206",
+    "capa": "organos",
+    "color": "#D88D78",
+    "url": "/models/human/FJ2573.glb"
+  },
+  {
+    "id": "FJ2563",
+    "nombre": "Esófago",
+    "nombreOriginal": "Esophagus",
+    "fma": "FMA7131",
+    "capa": "organos",
+    "color": "#C97F75",
+    "url": "/models/human/FJ2563.glb"
+  },
+  {
+    "id": "FJ2566",
+    "nombre": "Colon ascendente",
+    "nombreOriginal": "Ascending colon",
+    "fma": "FMA14545",
+    "capa": "organos",
+    "color": "#B97F69",
+    "url": "/models/human/FJ2566.glb"
+  },
+  {
+    "id": "FJ2572",
+    "nombre": "Colon transverso",
+    "nombreOriginal": "Transverse colon",
+    "fma": "FMA14546",
+    "capa": "organos",
+    "color": "#B97F69",
+    "url": "/models/human/FJ2572.glb"
+  },
+  {
+    "id": "FJ2567",
+    "nombre": "Colon descendente",
+    "nombreOriginal": "Descending colon",
+    "fma": "FMA14547",
+    "capa": "organos",
+    "color": "#B97F69",
+    "url": "/models/human/FJ2567.glb"
+  },
+  {
+    "id": "FJ2571",
+    "nombre": "Recto",
+    "nombreOriginal": "Rectum",
+    "fma": "FMA14544",
+    "capa": "organos",
+    "color": "#BC7C76",
+    "url": "/models/human/FJ2571.glb"
+  },
+  {
+    "id": "FJ2565",
+    "nombre": "Apéndice vermiforme",
+    "nombreOriginal": "Appendix",
+    "fma": "FMA14542",
+    "capa": "organos",
+    "color": "#C98C80",
+    "url": "/models/human/FJ2565.glb"
+  },
+  {
+    "id": "FJ2541",
+    "nombre": "Tráquea",
+    "nombreOriginal": "Trachea",
+    "fma": "FMA7394",
+    "capa": "organos",
+    "color": "#76B9C4",
+    "url": "/models/human/FJ2541.glb"
+  },
+  {
+    "id": "FJ2450",
+    "nombre": "Bronquio principal izquierdo",
+    "nombreOriginal": "Left main bronchus",
+    "fma": "FMA7396",
+    "capa": "organos",
+    "color": "#69A9BD",
+    "url": "/models/human/FJ2450.glb"
+  },
+  {
+    "id": "FJ2539",
+    "nombre": "Bronquio principal derecho",
+    "nombreOriginal": "Right main bronchus proper",
+    "fma": "FMA68418",
+    "capa": "organos",
+    "color": "#69A9BD",
+    "url": "/models/human/FJ2539.glb"
+  },
+  {
+    "id": "FJ2770",
+    "nombre": "Epiglotis",
+    "nombreOriginal": "Epiglottis",
+    "fma": "FMA55130",
+    "capa": "organos",
+    "color": "#C994A8",
+    "url": "/models/human/FJ2770.glb"
+  },
+  {
+    "id": "FJ3131",
+    "nombre": "Diafragma",
+    "nombreOriginal": "Diaphragm",
+    "fma": "FMA13295",
+    "capa": "organos",
+    "color": "#C77F87",
+    "url": "/models/human/FJ3131.glb"
+  }
+]
