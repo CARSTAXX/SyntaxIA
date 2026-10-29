@@ -2983,16 +2983,20 @@ body::-webkit-scrollbar-thumb:hover {
 ) {
 
 .index-navbar {
-    width: calc(100% - 28px);
+    width: 100%;
+    height: 88px;
+    padding: 0 24px;
 
-    height: 64px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
 
-    padding:
-        0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    top: 10px;
-
-    justify-content: space-between;
+    isolation: isolate;
 }
 
 
