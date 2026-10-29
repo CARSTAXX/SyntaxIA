@@ -32,6 +32,9 @@ import {
 } from "motion/react";
 
 import "../styles/Index.css";
+import OnlineStatus, {
+  OfflineBanner
+} from "./OnlineStatus";
 
 
 // ============================================================
@@ -377,20 +380,27 @@ const Index = () => {
           />
 
 
+         
           <span>
             Syntax<span>IA</span>
           </span>
 
         </button>
 
+        <OnlineStatus />
+
+      
       </motion.nav>
 
+      {/* Aviso debajo de la barra de navegación */}
+      <OfflineBanner />
 
       {/* =====================================================
           HERO
       ===================================================== */}
 
       <section className="index-hero">
+
 
         <div
           className="hero-perspective-grid"

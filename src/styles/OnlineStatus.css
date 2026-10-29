@@ -1,0 +1,45 @@
+
+.online-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.online-status--online {
+  background-color: #198754;
+  color: #ffffff;
+}
+
+.online-status--offline {
+  background-color: #e0a800;
+  color: #ffffff;
+}
+
+.online-status svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.offline-banner {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 16px;
+  background-color: #fff3cd;
+  color: #664d03;
+  border-bottom: 1px solid #ffecb5;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+}
