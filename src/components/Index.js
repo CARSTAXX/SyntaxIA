@@ -138,7 +138,7 @@ const tools = [
     icon: ShieldCheck,
     title: "Control",
     description:
-      "Una experiencia diseñada alrededor de tu espacio personal."
+      "Una experiencia diseñada alrededor de tu espacio personal sin interrupciones."
   }
 ];
 
