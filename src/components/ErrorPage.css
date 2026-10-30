@@ -1,0 +1,104 @@
+.syntaxia-error-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 20% 15%, #073448 0%, transparent 50%),
+    linear-gradient(135deg, #03131d, #020817);
+  color: #f8fafc;
+  font-family: inherit;
+}
+
+.syntaxia-error-card {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  padding: 44px 24px;
+  border: 1px solid rgba(0, 200, 255, 0.18);
+  border-radius: 24px;
+  background: rgba(8, 24, 40, 0.75);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.25);
+}
+
+.syntaxia-error-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  color: #00c8ff;
+  background: rgba(0, 200, 255, 0.1);
+}
+
+.syntaxia-error-code {
+  font-size: clamp(72px, 16vw, 120px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -5px;
+  background: linear-gradient(120deg, #00d5ff, #1684ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.syntaxia-error-card h1 {
+  margin: 20px 0 12px;
+  font-size: clamp(24px, 5vw, 34px);
+}
+
+.syntaxia-error-card p {
+  margin: 0 auto 28px;
+  max-width: 390px;
+  color: #9aaec2;
+  line-height: 1.7;
+}
+
+.syntaxia-error-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.syntaxia-error-primary,
+.syntaxia-error-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.syntaxia-error-primary {
+  color: #fff;
+  border: none;
+  background: linear-gradient(110deg, #00bde8, #0875f9);
+}
+
+.syntaxia-error-secondary {
+  color: #dcecff;
+  border: 1px solid #28435d;
+  background: #102338;
+}
+
+.syntaxia-error-primary:hover,
+.syntaxia-error-secondary:hover {
+  filter: brightness(1.12);
+}
+
+@media (max-width: 480px) {
+  .syntaxia-error-card {
+    padding: 36px 16px;
+  }
+}
