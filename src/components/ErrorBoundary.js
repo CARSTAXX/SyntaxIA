@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+
 import { AlertTriangle, House, RefreshCw } from "lucide-react";
 import "./ErrorPage.css";
 
