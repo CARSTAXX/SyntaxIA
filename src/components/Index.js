@@ -546,7 +546,41 @@ const Index = () => {
 
         </motion.div>
 
+       {/* =====================================================
+    CUARTA TARJETA FLOTANTE — INNOVACIÓN
+===================================================== */}
 
+<motion.div
+  className="hero-float-card hero-float-innovation"
+  style={{
+    y: leftFloatY
+  }}
+  initial={{
+    opacity: 0,
+    x: -55,
+    rotate: -7
+  }}
+  animate={{
+    opacity: 1,
+    x: 0,
+    rotate: -4
+  }}
+  transition={{
+    delay: 1.1,
+    duration: 0.85,
+    ease: [0.22, 1, 0.36, 1]
+  }}
+>
+  <div className="hero-float-icon">
+    <BrainCircuit size={21} />
+  </div>
+
+  <div>
+    <strong>Innovación</strong>
+    <span>Inteligencia artificial</span>
+    <span>Nuevas soluciones</span>
+  </div>
+</motion.div>
         <motion.div
           className="index-hero-content"
           style={{
