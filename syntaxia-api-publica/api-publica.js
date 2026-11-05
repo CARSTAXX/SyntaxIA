@@ -47,6 +47,17 @@ app.get("/api/recursos/:id", (req, res) => {
   res.json(recurso);
 });
 
+
+app.get("/api/info", (req, res) => {
+  res.json({
+    nombre: "SyntaxIA API Pública",
+    finalidad: "Demostración educativa",
+    usoEducativo: true,
+    condiciones: "Se autoriza el uso educativo y las pruebas de integración. No se permite el uso abusivo."
+  });
+});
+
+
 app.use((req, res) => {
   res.status(404).json({
     success: false,
