@@ -12,8 +12,10 @@ import {
   ArrowRight,
   BrainCircuit,
   Check,
+  CheckCircle2,
   ChevronDown,
   Code2,
+  Download,
   FileText,
   FolderKanban,
   History,
@@ -35,6 +37,7 @@ import "../styles/Index.css";
 import OnlineStatus, {
   OfflineBanner
 } from "./OnlineStatus";
+
 
 
 // ============================================================
@@ -186,6 +189,103 @@ const repeatViewport = {
 
 
 // ============================================================
+// BOTÓN DE INSTALACIÓN PWA
+// ============================================================
+
+function InstallPWAButton() {
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [installed, setInstalled] = useState(false);
+
+  useEffect(() => {
+    const handleBeforeInstall = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+
+    const handleInstalled = () => {
+      setInstalled(true);
+      setInstallPrompt(null);
+    };
+
+    setInstalled(
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true
+    );
+
+    window.addEventListener(
+      "beforeinstallprompt",
+      handleBeforeInstall
+    );
+
+    window.addEventListener(
+      "appinstalled",
+      handleInstalled
+    );
+
+    return () => {
+      window.removeEventListener(
+        "beforeinstallprompt",
+        handleBeforeInstall
+      );
+
+      window.removeEventListener(
+        "appinstalled",
+        handleInstalled
+      );
+    };
+  }, []);
+
+  const handleInstall = async () => {
+    if (installed) return;
+
+    if (installPrompt) {
+      try {
+        await installPrompt.prompt();
+        await installPrompt.userChoice;
+        setInstallPrompt(null);
+      } catch (error) {
+        console.error("Error al instalar SyntaxIA:", error);
+      }
+      return;
+    }
+
+    const isIOS = /iPhone|iPad|iPod/i.test(
+      navigator.userAgent
+    );
+
+    alert(
+      isIOS
+        ? "Abre Compartir y selecciona 'Añadir a pantalla de inicio'."
+        : "Abre el menú de Chrome o Edge y busca 'Instalar SyntaxIA' o 'Añadir a pantalla de inicio'."
+    );
+  };
+
+  return (
+    <motion.button
+      type="button"
+      className="index-install-button"
+      onClick={handleInstall}
+      disabled={installed}
+      whileHover={installed ? {} : { y: -4, scale: 1.025 }}
+      whileTap={installed ? {} : { scale: 0.97 }}
+    >
+      {installed ? (
+        <>
+          <CheckCircle2 size={19} />
+          SyntaxIA instalada
+        </>
+      ) : (
+        <>
+          <Download size={19} />
+          Descargar SyntaxIA
+        </>
+      )}
+    </motion.button>
+  );
+}
+
+
+// ============================================================
 // COMPONENTE
 // ============================================================
 
@@ -202,7 +302,6 @@ const Index = () => {
 
   const [scrolled, setScrolled] =
     useState(false);
-
 
   // ==========================================================
   // NAVBAR AL HACER SCROLL
@@ -632,113 +731,137 @@ const Index = () => {
           </motion.p>
 
 
-          <motion.div
-            className="index-hero-actions"
-            initial={{
-              opacity: 0,
-              y: 20
-            }}
-            animate={{
-              opacity: 1,
-              y: 0
-            }}
-            transition={{
-              delay: 0.58,
-              duration: 0.7
-            }}
-          >
+         
+<motion.div
+  className="index-hero-actions"
+  initial={{
+    opacity: 0,
+    y: 20
+  }}
+  animate={{
+    opacity: 1,
+    y: 0
+  }}
+  transition={{
+    delay: 0.58,
+    duration: 0.7
+  }}
+>
 
-            <motion.button
-              type="button"
-              className="index-primary-button"
-              onClick={() =>
-                navigate("/login")
-              }
-              whileHover={{
-                y: -4,
-                scale: 1.025
-              }}
-              whileTap={{
-                scale: 0.97
-              }}
-            >
+  {/* =========================================
+      BOTÓN: EMPIEZA AHORA
+  ========================================= */}
 
-              Empieza ahora
+  <motion.button
+    type="button"
+    className="index-primary-button"
+    onClick={() =>
+      navigate("/login")
+    }
+    whileHover={{
+      y: -4,
+      scale: 1.025
+    }}
+    whileTap={{
+      scale: 0.97
+    }}
+  >
 
-              <ArrowRight size={17} />
+    Empieza ahora
 
-            </motion.button>
+    <ArrowRight size={17} />
 
-
-            <motion.button
-              type="button"
-              className="index-secondary-button"
-              onClick={() =>
-                scrollTo(featuresRef)
-              }
-              whileHover={{
-                y: -3
-              }}
-              whileTap={{
-                scale: 0.97
-              }}
-            >
-
-              Saber más
-
-            </motion.button>
-
-          </motion.div>
-
-        </motion.div>
+  </motion.button>
 
 
-        <motion.button
-          type="button"
-          className="index-scroll-cue"
-          onClick={() =>
-            scrollTo(featuresRef)
-          }
-          initial={{
-            opacity: 0
-          }}
-          animate={{
-            opacity: 1
-          }}
-          transition={{
-            delay: 1.2,
-            duration: 0.8
-          }}
-        >
+  {/* =========================================
+      BOTÓN: SABER MÁS
+  ========================================= */}
 
-          <span>
-            Explora SyntaxIA
-          </span>
+  <motion.button
+    type="button"
+    className="index-secondary-button"
+    onClick={() =>
+      scrollTo(featuresRef)
+    }
+    whileHover={{
+      y: -3
+    }}
+    whileTap={{
+      scale: 0.97
+    }}
+  >
 
+    Saber más
 
-          <motion.div
-            animate={{
-              y: [0, 6, 0]
-            }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity
-            }}
-          >
-
-            <ChevronDown size={20} />
-
-          </motion.div>
-
-        </motion.button>
+  </motion.button>
 
 
-        <div
-          className="hero-bottom-glow"
-          aria-hidden="true"
-        />
+  {/* =========================================
+      BOTÓN: DESCARGAR SYNTAXIA (PWA)
+  ========================================= */}
 
-      </section>
+  <InstallPWAButton />
+
+</motion.div>
+
+</motion.div>
+
+
+{/* =========================================
+    BOTÓN: EXPLORA SYNTAXIA
+========================================= */}
+
+<motion.button
+  type="button"
+  className="index-scroll-cue"
+  onClick={() =>
+    scrollTo(featuresRef)
+  }
+  initial={{
+    opacity: 0
+  }}
+  animate={{
+    opacity: 1
+  }}
+  transition={{
+    delay: 1.2,
+    duration: 0.8
+  }}
+>
+
+  <span>
+    Explora SyntaxIA
+  </span>
+
+
+  <motion.div
+    animate={{
+      y: [0, 6, 0]
+    }}
+    transition={{
+      duration: 1.5,
+      repeat: Infinity
+    }}
+  >
+
+    <ChevronDown size={20} />
+
+  </motion.div>
+
+</motion.button>
+
+
+{/* =========================================
+    EFECTO VISUAL INFERIOR
+========================================= */}
+
+<div
+  className="hero-bottom-glow"
+  aria-hidden="true"
+/>
+
+</section>
 
 
       {/* =====================================================
