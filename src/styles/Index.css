@@ -3514,3 +3514,33 @@ body::-webkit-scrollbar-thumb:hover {
     width: min(100%, 320px);
   }
 }
+
+/* ============================================================
+   SYNTAXIA — CUARTA TARJETA FLOTANTE: INNOVACIÓN
+   ============================================================ */
+
+.hero-float-innovation {
+  left: 5%;
+  bottom: 24%;
+  top: auto;
+
+  min-width: 175px;
+
+  animation-delay: -1s;
+}
+
+/* Mantener el mismo diseño en pantallas medianas */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero-float-innovation {
+    left: 3%;
+    bottom: 19%;
+  }
+}
+
+/* Ocultar las tarjetas en pantallas pequeñas,
+   siguiendo el comportamiento original */
+@media (max-width: 900px) {
+  .hero-float-innovation {
+    display: none;
+  }
+}
