@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <!-- PWA Accent Gradient -->
+    <linearGradient id="pwaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+
+    <!-- Lightning / Spark Gradient -->
+    <linearGradient id="sparkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+
+    <!-- Drop Shadow Filter -->
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#3b82f6" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Base App Icon Mask Layer (Rounded Superellipse Square) -->
+  <rect width="512" height="512" rx="112" ry="112" fill="url(#bgGlow)" />
+
+  <!-- Subtle Inner Border Glow -->
+  <rect x="4" y="4" width="504" height="504" rx="108" ry="108" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="3" />
+
+  <!-- Main Graphic Container -->
+  <g filter="url(#dropShadow)">
+    <!-- Outer PWA Cycle Circle / Shield Base -->
+    <circle cx="256" cy="256" r="160" fill="none" stroke="url(#pwaGradient)" stroke-width="24" stroke-linecap="round" stroke-dasharray="720 180" transform="rotate(-45 256 256)" />
+
+    <!-- Asset Generation Layers (Stacked Cards Concept) -->
+    <g transform="translate(0, 0)">
+      <!-- Back Layer / Mobile Screen -->
+      <rect x="156" y="140" width="130" height="200" rx="20" fill="#1e293b" stroke="#475569" stroke-width="6" opacity="0.7" transform="rotate(-12 220 240)" />
+      
+      <!-- Middle Layer / Desktop Window -->
+      <rect x="220" y="160" width="140" height="180" rx="16" fill="#0f172a" stroke="url(#pwaGradient)" stroke-width="6" opacity="0.9" transform="rotate(8 290 250)" />
+
+      <!-- Front Layer / Icon Blueprint Core -->
+      <rect x="176" y="176" width="160" height="160" rx="36" fill="url(#pwaGradient)" />
+      
+      <!-- PWA Flash Signal / Lightning Bolt -->
+      <path d="M 266 196 L 226 260 L 256 260 L 246 316 L 286 252 L 256 252 Z" fill="#ffffff" filter="drop-shadow(0px 2px 8px rgba(0,0,0,0.3))" />
+    </g>
+
+    <!-- Generation Spark / Star Accents -->
+    <circle cx="370" cy="140" r="12" fill="url(#sparkGradient)" />
+    <path d="M 370 120 L 373 137 L 390 140 L 373 143 L 370 160 L 367 143 L 350 140 L 367 137 Z" fill="#ffffff" opacity="0.9" />
+
+    <circle cx="135" cy="360" r="8" fill="url(#sparkGradient)" />
+  </g>
+</svg>'''
+
+with open('icon.svg', 'w', encoding='utf-8') as f:
+    f.write(svg_content)
+
+print("SVG generated successfully: icon.svg")
+
+
+```
+
+```text
+SVG generated successfully: icon.svg
+
+
+```
+
+Tu archivo SVG base está listo para usarse con `pwa-assets-generator`.
+
+[file-tag: code-generated-file-b1cebfbf5bdc4e5e]
+
+### Instrucciones para generar los assets PWA
+
+Una vez que descargues el archivo `icon.svg`, puedes ejecutar `pwa-assets-generator` (o la herramienta equivalente basada en Vite `@vite-pwa/assets-generator`) desde tu terminal para construir automáticamente todos los favicons, iconos de aplicación (192x192, 512x512), Apple touch icons y las imágenes de splash screen:
+
+```bash
+# Ejemplo usando pwa-assets-generator / npx
+npx pwa-assets-generator icon.svg
+
+# O si estás usando el generador de @vite-pwa/assets-generator:
+npx pwa-assets-generator --preset minimal icon.svg
+
+```
+
+### Código SVG (icon.svg)
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Dark Gradient Background -->
+    <linearGradient id="bgGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <!-- Main PWA Brand Accent -->
+    <linearGradient id="pwaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+
+    <!-- Sparkle Accent -->
+    <linearGradient id="sparkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+
+    <!-- Smooth Drop Shadows -->
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.4" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#3b82f6" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Base App Shape (Superellipse Canvas) -->
+  <rect width="512" height="512" rx="112" ry="112" fill="url(#bgGlow)" />
+  <rect x="4" y="4" width="504" height="504" rx="108" ry="108" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="3" />
+
+  <!-- Main Graphic Elements -->
+  <g filter="url(#dropShadow)">
+    <!-- Outer Progress/Cycle Ring -->
+    <circle cx="256" cy="256" r="160" fill="none" stroke="url(#pwaGradient)" stroke-width="24" stroke-linecap="round" stroke-dasharray="720 180" transform="rotate(-45 256 256)" />
+
+    <!-- Layered App Windows -->
+    <g transform="translate(0, 0)">
+      <rect x="156" y="140" width="130" height="200" rx="20" fill="#1e293b" stroke="#475569" stroke-width="6" opacity="0.7" transform="rotate(-12 220 240)" />
+      <rect x="220" y="160" width="140" height="180" rx="16" fill="#0f172a" stroke="url(#pwaGradient)" stroke-width="6" opacity="0.9" transform="rotate(8 290 250)" />
+
+      <!-- Primary App Tile with Lightning Symbol -->
+      <rect x="176" y="176" width="160" height="160" rx="36" fill="url(#pwaGradient)" />
+      <path d="M 266 196 L 226 260 L 256 260 L 246 316 L 286 252 L 256 252 Z" fill="#ffffff" filter="drop-shadow(0px 2px 8px rgba(0,0,0,0.3))" />
+    </g>
+
+    <!-- Generation Sparkles -->
+    <circle cx="370" cy="140" r="12" fill="url(#sparkGradient)" />
+    <path d="M 370 120 L 373 137 L 390 140 L 373 143 L 370 160 L 367 143 L 350 140 L 367 137 Z" fill="#ffffff" opacity="0.9" />
+    <circle cx="135" cy="360" r="8" fill="url(#sparkGradient)" />
+  </g>
+</svg>

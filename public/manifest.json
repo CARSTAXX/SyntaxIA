@@ -3,23 +3,7 @@
   "short_name": "SyntaxIA",
   "name": "SyntaxIA - Plataforma Inteligente",
   "description": "Plataforma inteligente con asistente de IA, exploración espacial y atlas humano 3D.",
-  "icons": [
-    {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
-    },
-    {
-      "src": "logo192.png",
-      "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "logo512.png",
-      "type": "image/png",
-      "sizes": "512x512"
-    }
-  ],
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -27,5 +11,34 @@
   "background_color": "#123E52",
   "orientation": "any",
   "lang": "es",
-  "id": "/"
+  "icons": [
+    {
+      "src": "/logo192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/desktop.png",
+      "sizes": "1917x868",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Página principal de SyntaxIA en escritorio"
+    },
+    {
+      "src": "/screenshots/mobile.png",
+      "sizes": "500x787",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Página principal de SyntaxIA en móvil"
+    }
+  ]
 }
