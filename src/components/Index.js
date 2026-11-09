@@ -706,7 +706,7 @@ const Index = () => {
 
             <Sparkles size={15} />
 
-            Inteligencia para construir
+            Inteligencia para construir ING MARCOS
 
           </motion.div>
 
