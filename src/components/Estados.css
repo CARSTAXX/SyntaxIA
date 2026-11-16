@@ -1,0 +1,175 @@
+
+/* ==========================================
+   SYNTAXIA | ESTADOS DE CONSULTA NASA
+========================================== */
+
+.syntaxia-estado {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 35px 22px;
+  border-radius: 14px;
+
+  font-family: inherit;
+  text-align: center;
+}
+
+/* ==========================================
+   CARGANDO
+========================================== */
+
+.syntaxia-cargando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  min-height: 220px;
+
+  background: rgba(0, 23, 41, 0.7);
+  border: 1px solid rgba(22, 188, 240, 0.16);
+
+  color: #b5d9e8;
+}
+
+.syntaxia-cargando p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.syntaxia-spinner {
+  width: 38px;
+  height: 38px;
+
+  border: 3px solid rgba(22, 188, 240, 0.2);
+  border-top-color: #00c8ff;
+  border-radius: 50%;
+
+  animation: syntaxia-girar 0.8s linear infinite;
+}
+
+/* ==========================================
+   ERROR
+========================================== */
+
+.syntaxia-error {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 20px;
+
+  background: rgba(127, 29, 29, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+
+  text-align: left;
+  color: #fecaca;
+}
+
+.syntaxia-estado-icono {
+  flex-shrink: 0;
+  font-size: 29px;
+}
+
+.syntaxia-estado-contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+.syntaxia-estado-contenido strong {
+  font-size: 14px;
+}
+
+.syntaxia-estado-contenido p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.syntaxia-btn-reintentar {
+  flex-shrink: 0;
+
+  padding: 10px 15px;
+
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  border-radius: 8px;
+
+  background: rgba(248, 113, 113, 0.1);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.syntaxia-btn-reintentar:hover {
+  background: rgba(248, 113, 113, 0.25);
+}
+
+/* ==========================================
+   SIN RESULTADOS
+========================================== */
+
+.syntaxia-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 220px;
+
+  background: rgba(0, 23, 41, 0.65);
+  border: 1px solid rgba(22, 188, 240, 0.12);
+
+  color: #b5d9e8;
+}
+
+.syntaxia-vacio h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.syntaxia-vacio p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   ANIMACIONES
+========================================== */
+
+@keyframes syntaxia-girar {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 480px) {
+  .syntaxia-error {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .syntaxia-btn-reintentar {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .syntaxia-spinner {
+    animation: none;
+  }
+}
