@@ -1,0 +1,254 @@
+
+/* ==========================================
+   SYNTAXIA | DETALLE NASA APOD
+========================================== */
+
+.syntaxia-detalle-nasa {
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+
+  padding: 28px 20px 110px;
+
+  background: linear-gradient(
+    180deg,
+    #031827 0%,
+    #062237 55%,
+    #041726 100%
+  );
+
+  color: #ffffff;
+  font-family: inherit;
+}
+
+.syntaxia-detalle-nasa-contenedor {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+/* BOTÓN VOLVER */
+
+.syntaxia-detalle-nasa-volver {
+  margin-bottom: 25px;
+  padding: 10px 15px;
+
+  border: 1px solid rgba(0, 200, 255, 0.3);
+  border-radius: 9px;
+
+  background: rgba(0, 200, 255, 0.08);
+  color: #a7e8ff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.syntaxia-detalle-nasa-volver:hover:not(:disabled) {
+  background: rgba(0, 200, 255, 0.18);
+}
+
+.syntaxia-detalle-nasa-volver:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ENCABEZADO */
+
+.syntaxia-detalle-nasa-header {
+  margin-bottom: 27px;
+  text-align: center;
+}
+
+.syntaxia-detalle-nasa-etiqueta {
+  display: inline-block;
+
+  margin-bottom: 15px;
+  padding: 8px 14px;
+
+  border: 1px solid rgba(0, 200, 255, 0.2);
+  border-radius: 20px;
+
+  background: rgba(0, 200, 255, 0.08);
+  color: #7fdcff;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.syntaxia-detalle-nasa-header h1 {
+  margin: 0 0 13px;
+
+  font-size: clamp(25px, 5vw, 41px);
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.syntaxia-detalle-nasa-fecha {
+  margin: 0;
+  color: #91bed2;
+  font-size: 13px;
+}
+
+/* IMAGEN */
+
+.syntaxia-detalle-nasa-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 220px;
+  overflow: hidden;
+
+  border: 1px solid rgba(0, 200, 255, 0.18);
+  border-radius: 17px;
+
+  background: #031321;
+}
+
+.syntaxia-detalle-nasa-media img {
+  display: block;
+  width: 100%;
+  max-height: 580px;
+
+  object-fit: contain;
+}
+
+.syntaxia-detalle-nasa-sin-imagen {
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.syntaxia-detalle-nasa-sin-imagen > span {
+  font-size: 45px;
+}
+
+.syntaxia-detalle-nasa-sin-imagen h2 {
+  margin: 15px 0 8px;
+  font-size: 20px;
+}
+
+.syntaxia-detalle-nasa-sin-imagen p {
+  color: #9bb8c8;
+  font-size: 13px;
+}
+
+.syntaxia-detalle-nasa-sin-imagen a {
+  color: #76dcff;
+}
+
+/* INFORMACIÓN */
+
+.syntaxia-detalle-nasa-info {
+  margin-top: 25px;
+  padding: 27px;
+
+  border: 1px solid rgba(0, 200, 255, 0.15);
+  border-radius: 15px;
+
+  background: rgba(7, 30, 48, 0.92);
+}
+
+.syntaxia-detalle-nasa-info h2 {
+  margin: 0 0 15px;
+
+  color: #ffffff;
+  font-size: 21px;
+}
+
+.syntaxia-detalle-nasa-descripcion {
+  margin: 0 0 20px;
+
+  color: #bdcedb;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.syntaxia-detalle-nasa-credito {
+  color: #91b8ca;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.syntaxia-detalle-nasa-credito strong {
+  color: #c6ecfa;
+}
+
+/* ENLACES */
+
+.syntaxia-detalle-nasa-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+.syntaxia-detalle-nasa-enlace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 43px;
+  padding: 11px 17px;
+  box-sizing: border-box;
+
+  border-radius: 9px;
+  border: 1px solid transparent;
+
+  background: linear-gradient(
+    105deg,
+    #0bb9e5,
+    #1178ff
+  );
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.syntaxia-detalle-nasa-enlace:hover {
+  filter: brightness(1.1);
+}
+
+.syntaxia-detalle-nasa-enlace.secundario {
+  background: rgba(0, 200, 255, 0.08);
+  border-color: rgba(0, 200, 255, 0.3);
+  color: #97e6ff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .syntaxia-detalle-nasa {
+    padding: 20px 14px 100px;
+  }
+
+  .syntaxia-detalle-nasa-info {
+    padding: 18px;
+  }
+
+  .syntaxia-detalle-nasa-info h2 {
+    font-size: 19px;
+  }
+
+  .syntaxia-detalle-nasa-descripcion {
+    font-size: 13px;
+  }
+
+  .syntaxia-detalle-nasa-acciones {
+    flex-direction: column;
+  }
+
+  .syntaxia-detalle-nasa-enlace {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,10 +1,9 @@
 
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Download, CheckCircle2 } from "lucide-react";
+import { Download } from "lucide-react";
 
 export default function InstallPWA() {
-  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [installPrompt, setInstallPrompt] = useState(null);
   const [installed, setInstalled] = useState(false);
 
   useEffect(() => {
@@ -15,37 +14,36 @@ export default function InstallPWA() {
       );
     };
 
-    const handleBeforeInstallPrompt = (event) => {
-      event.preventDefault();
-      setDeferredPrompt(event);
-    };
-
-    const handleAppInstalled = () => {
-      setInstalled(true);
-      setDeferredPrompt(null);
-    };
-
     checkInstalled();
+
+    const handleBeforeInstall = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+
+    const handleInstalled = () => {
+      setInstalled(true);
+      setInstallPrompt(null);
+    };
 
     window.addEventListener(
       "beforeinstallprompt",
-      handleBeforeInstallPrompt
+      handleBeforeInstall
     );
 
     window.addEventListener(
       "appinstalled",
-      handleAppInstalled
+      handleInstalled
     );
 
     return () => {
       window.removeEventListener(
         "beforeinstallprompt",
-        handleBeforeInstallPrompt
+        handleBeforeInstall
       );
-
       window.removeEventListener(
         "appinstalled",
-        handleAppInstalled
+        handleInstalled
       );
     };
   }, []);
@@ -53,78 +51,51 @@ export default function InstallPWA() {
   const handleInstall = async () => {
     if (installed) return;
 
-    if (deferredPrompt) {
-      try {
-        await deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-
-        if (choice.outcome === "accepted") {
-          setDeferredPrompt(null);
-        }
-      } catch (error) {
-        console.error("Error al instalar SyntaxIA:", error);
-      }
-
+    if (installPrompt) {
+      await installPrompt.prompt();
+      await installPrompt.userChoice;
+      setInstallPrompt(null);
       return;
     }
 
     const isIOS =
-      /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      /iPad|iPhone|iPod/.test(navigator.userAgent);
 
     if (isIOS) {
       alert(
-        "Para instalar SyntaxIA en iPhone o iPad, abre el menú Compartir del navegador y selecciona 'Añadir a pantalla de inicio'."
+        "Para instalar SyntaxIA en iPhone: abre el menú Compartir y selecciona 'Añadir a pantalla de inicio'."
       );
-      return;
+    } else {
+      alert(
+        "Para instalar SyntaxIA, abre el menú de Chrome y selecciona 'Instalar SyntaxIA' o 'Añadir a pantalla de inicio'. Si no aparece, comprueba que la PWA cumple los requisitos de instalación."
+      );
     }
-
-    alert(
-      "Para instalar SyntaxIA, busca la opción 'Instalar aplicación' en el menú de Chrome o Edge. En Android también puede aparecer 'Añadir a pantalla de inicio'. Si no aparece, comprueba los requisitos de instalación de la PWA."
-    );
   };
 
   return (
-    <motion.button
+    <button
       type="button"
-      className="index-install-button"
       onClick={handleInstall}
       disabled={installed}
-      whileHover={
-        installed ? {} : { y: -4, scale: 1.025 }
-      }
-      whileTap={
-        installed ? {} : { scale: 0.97 }
-      }
       style={{
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
         gap: "10px",
-        padding: "16px 25px",
-        minHeight: "56px",
+        padding: "18px 25px",
+        border: "1px solid rgba(0, 255, 200, 0.25)",
         borderRadius: "12px",
-        border: "1px solid rgba(0, 210, 255, 0.35)",
         background: installed
-          ? "#166534"
-          : "linear-gradient(135deg, #00B8D9, #0865F2)",
+          ? "#334155"
+          : "linear-gradient(135deg, #00b89c, #007dba)",
         color: "#ffffff",
         fontWeight: 800,
-        fontSize: "14px",
         cursor: installed ? "default" : "pointer",
-        boxShadow: "0 10px 30px rgba(0, 145, 255, 0.20)"
+        boxShadow: "0 8px 30px rgba(0, 190, 180, 0.2)"
       }}
     >
-      {installed ? (
-        <>
-          <CheckCircle2 size={19} />
-          SyntaxIA instalada
-        </>
-      ) : (
-        <>
-          <Download size={19} />
-          Descargar SyntaxIA
-        </>
-      )}
-    </motion.button>
+      <Download size={20} />
+      {installed ? "SyntaxIA instalada" : "Descargar SyntaxIA"}
+    </button>
   );
 }

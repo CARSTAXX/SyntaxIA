@@ -1,0 +1,156 @@
+
+/* ==========================================
+   SYNTAXIA | LISTA NASA APOD
+========================================== */
+
+.syntaxia-lista-nasa {
+  box-sizing: border-box;
+
+  width: 100%;
+  min-height: 100%;
+
+  padding: 28px 20px 100px;
+
+  background: linear-gradient(
+    180deg,
+    #031827 0%,
+    #062237 55%,
+    #041726 100%
+  );
+
+  color: #ffffff;
+  font-family: inherit;
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.syntaxia-lista-nasa-header {
+  margin-bottom: 27px;
+  text-align: center;
+}
+
+.syntaxia-lista-nasa-etiqueta {
+  display: inline-block;
+
+  margin-bottom: 15px;
+  padding: 8px 13px;
+
+  border: 1px solid rgba(0, 200, 255, 0.2);
+  border-radius: 20px;
+
+  background: rgba(0, 200, 255, 0.07);
+
+  color: #7fdcff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.syntaxia-lista-nasa-header h1 {
+  margin: 0 0 13px;
+
+  color: #ffffff;
+  font-size: clamp(27px, 5vw, 43px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.syntaxia-lista-nasa-header h1 span {
+  color: #00c8ff;
+}
+
+.syntaxia-lista-nasa-header p {
+  max-width: 550px;
+  margin: 0 auto;
+
+  color: #94b3c4;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   RESUMEN Y ACTUALIZAR
+========================================== */
+
+.syntaxia-lista-nasa-resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 18px;
+
+  color: #91b4c7;
+  font-size: 12px;
+}
+
+.syntaxia-lista-nasa-actualizar {
+  padding: 9px 13px;
+
+  border: 1px solid rgba(0, 200, 255, 0.25);
+  border-radius: 8px;
+
+  background: rgba(0, 200, 255, 0.06);
+  color: #8cddf7;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.syntaxia-lista-nasa-actualizar:hover {
+  background: rgba(0, 200, 255, 0.15);
+}
+
+/* ==========================================
+   TARJETAS EN CUADRÍCULA
+========================================== */
+
+.syntaxia-lista-nasa-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 250px), 1fr)
+  );
+
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .syntaxia-lista-nasa {
+    padding: 25px 14px 95px;
+  }
+
+  .syntaxia-lista-nasa-header {
+    margin-bottom: 24px;
+  }
+
+  .syntaxia-lista-nasa-header h1 {
+    font-size: 29px;
+  }
+
+  .syntaxia-lista-nasa-header p {
+    font-size: 13px;
+  }
+
+  .syntaxia-lista-nasa-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .syntaxia-lista-nasa-actualizar {
+    transition: none;
+  }
+}

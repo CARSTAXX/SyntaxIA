@@ -1,6 +1,10 @@
+
 import React from "react";
 
-import { useNavigate } from "react-router-dom";
+import {
+  useNavigate,
+  useLocation
+} from "react-router-dom";
 
 import {
   PanelLeftClose,
@@ -11,6 +15,7 @@ import {
   PenLine,
   Trash,
   Orbit,
+  Telescope,
   HeartPulse
 } from "lucide-react";
 
@@ -50,11 +55,24 @@ const Sidebar = ({
   user
 }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const nasaExplorerActivo =
+    location.pathname === "/nasa";
+
+  const nasaApodActivo =
+    location.pathname === "/nasa/apod" ||
+    location.pathname.startsWith("/nasa/apod/");
+
+  const atlasActivo =
+    location.pathname === "/atlas-humano";
 
   return (
     <aside className="syntaxia-sidebar">
 
-      {/* HEADER */}
+      {/* =====================================
+          HEADER
+      ===================================== */}
 
       <div className="sidebar-header">
 
@@ -94,11 +112,15 @@ const Sidebar = ({
 
       </div>
 
-      {/* CONTENIDO DEL SIDEBAR */}
+      {/* =====================================
+          CONTENIDO DEL SIDEBAR
+      ===================================== */}
 
       <nav className="sidebar-nav">
 
-        {/* NASA EXPLORER */}
+        {/* =====================================
+            EXPLORACIÓN ESPACIAL
+        ===================================== */}
 
         <div className="nav-section">
 
@@ -106,10 +128,15 @@ const Sidebar = ({
             Exploración espacial
           </p>
 
+          {/* NASA EXPLORER ORIGINAL */}
+
           <motion.button
             type="button"
             className="nav-item-btn"
             onClick={() => navigate("/nasa")}
+            aria-current={
+              nasaExplorerActivo ? "page" : undefined
+            }
             whileHover={{ x: 5 }}
             whileTap={{ scale: 0.97 }}
             transition={{
@@ -125,9 +152,35 @@ const Sidebar = ({
             <span>NASA Explorer</span>
           </motion.button>
 
+          {/* NUEVO: NASA APOD */}
+
+          <motion.button
+            type="button"
+            className="nav-item-btn"
+            onClick={() => navigate("/nasa/apod")}
+            aria-current={
+              nasaApodActivo ? "page" : undefined
+            }
+            whileHover={{ x: 5 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{
+              duration: 0.2,
+              ease: "easeOut"
+            }}
+          >
+            <Telescope
+              size={18}
+              strokeWidth={1.8}
+            />
+
+            <span>NASA APOD</span>
+          </motion.button>
+
         </div>
 
-        {/* ATLAS HUMANO 3D */}
+        {/* =====================================
+            ATLAS HUMANO 3D
+        ===================================== */}
 
         <div className="nav-section">
 
@@ -139,6 +192,9 @@ const Sidebar = ({
             type="button"
             className="nav-item-btn"
             onClick={() => navigate("/atlas-humano")}
+            aria-current={
+              atlasActivo ? "page" : undefined
+            }
             whileHover={{ x: 5 }}
             whileTap={{ scale: 0.97 }}
             transition={{
@@ -156,7 +212,9 @@ const Sidebar = ({
 
         </div>
 
-        {/* PROYECTOS */}
+        {/* =====================================
+            PROYECTOS
+        ===================================== */}
 
         <div className="nav-section">
 
@@ -309,7 +367,9 @@ const Sidebar = ({
 
         </div>
 
-        {/* HISTORIAL DE CHATS */}
+        {/* =====================================
+            HISTORIAL DE CHATS
+        ===================================== */}
 
         <ChatHistory
           chats={chats || []}
@@ -327,7 +387,9 @@ const Sidebar = ({
 
       </nav>
 
-      {/* PERFIL */}
+      {/* =====================================
+          PERFIL
+      ===================================== */}
 
       <div className="sidebar-footer">
 
