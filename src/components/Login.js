@@ -49,7 +49,7 @@ const Login = () => {
                     <img src={logo} alt="SyntaxIA Logo" className="main-logo" />
                 </div>
                 
-                <p className="subtitle">Acceso Seguro al Futuro</p>
+                <p className="subtitle">Acceso Seguro</p>
                 
                 <form onSubmit={handleSubmit} autoComplete="off">
                     <div className="input-group">
