@@ -1,7 +1,7 @@
 
 /* ==========================================
    SYNTAXIA | REPOSITORIO NASA APOD
-   Arquitectura por capas - Consumo de API
+   ARQUITECTURA POR CAPAS + OFFLINE FIRST
 ========================================== */
 
 import { API } from "../config/api";
@@ -11,22 +11,19 @@ import {
   ErrorHttp
 } from "../services/http";
 
+import {
+  guardarListaNASA,
+  obtenerListaNASA,
+  guardarDetalleNASA,
+  obtenerDetalleNASA
+} from "../db/local";
+
 /* ==========================================
    LIMPIAR CONTENIDO HTML DE NASA
 ========================================== */
 
-/**
- * NASA puede devolver explicaciones y créditos
- * que contienen etiquetas HTML como:
- *
- * <strong>Explanation:</strong>
- * <a href="...">NASA</a>
- *
- * Esta función las convierte en texto legible
- * sin utilizar dangerouslySetInnerHTML.
- */
-
 function limpiarHTML(valor = "") {
+
   if (typeof valor !== "string") {
     return "";
   }
@@ -35,7 +32,6 @@ function limpiarHTML(valor = "") {
     return "";
   }
 
-  // DOMParser está disponible en el navegador.
   const documento = new DOMParser().parseFromString(
     valor,
     "text/html"
@@ -50,58 +46,41 @@ function limpiarHTML(valor = "") {
    NASA JSON -> MODELO SYNTAXIA
 ========================================== */
 
-/**
- * Adapta los campos originales de NASA APOD
- * al modelo utilizado por nuestra aplicación.
- */
-
 export function aRecursoNASA(json) {
+
   return {
-    // La fecha identifica cada publicación
-    // y se utiliza para consultar el detalle.
     id: String(json.date ?? ""),
 
-    // Identificador original de NASA.
     postId: json.post_id ?? null,
 
-    // Información principal.
     titulo: limpiarHTML(
       json.title ?? "Sin título"
     ),
 
-    // Eliminamos las etiquetas HTML.
     descripcion: limpiarHTML(
       json.explanation ?? ""
     ),
 
-    // Imagen de NASA APOD.
     imagen: json.hdurl ?? null,
 
-    // Imagen en alta resolución.
     imagenHD: json.hdurl ?? null,
 
-    // Fecha de publicación.
     fecha: json.date ?? "",
 
-    // image, video u otro formato.
     tipo: json.media_type ?? "image",
 
-    // Créditos sin etiquetas HTML.
     autor: limpiarHTML(
       json.credit ?? ""
     ),
 
-    // Información de derechos de autor.
     copyright: limpiarHTML(
       json.copyright ?? ""
     ),
 
-    // Descripción accesible de la imagen.
     textoAlternativo: limpiarHTML(
       json.alt ?? ""
     ),
 
-    // Enlace a la publicación oficial.
     enlaceOriginal:
       json.permalink ?? json.url ?? null,
   };
@@ -111,15 +90,8 @@ export function aRecursoNASA(json) {
    CONVERTIR RESPUESTA EN LISTA
 ========================================== */
 
-/**
- * Acepta varios formatos de respuesta:
- *
- * 1. [ ... ]
- * 2. { results: [ ... ] }
- * 3. { data: [ ... ] }
- */
-
 function comoLista(datos) {
+
   if (Array.isArray(datos)) {
     return datos;
   }
@@ -132,7 +104,43 @@ function comoLista(datos) {
     return datos.data;
   }
 
-  return [];
+  throw new Error(
+    "La API de NASA devolvió un formato inesperado."
+  );
+}
+
+/* ==========================================
+   CONTROLAR CONSULTAS CANCELADAS
+========================================== */
+
+function comprobarCancelacion(signal) {
+
+  if (signal?.aborted) {
+    throw new DOMException(
+      "Consulta cancelada",
+      "AbortError"
+    );
+  }
+}
+
+/* ==========================================
+   GUARDAR DATOS SIN AFECTAR LA CONSULTA
+========================================== */
+
+async function guardarEnCache(accion) {
+
+  try {
+
+    await accion();
+
+  } catch (error) {
+
+    console.warn(
+      "SyntaxIA: no se pudo actualizar IndexedDB.",
+      error
+    );
+
+  }
 }
 
 /* ==========================================
@@ -142,72 +150,250 @@ function comoLista(datos) {
 export async function listarRecursosNASA({
   signal
 } = {}) {
-  const url = `${API.base}${API.lista}`;
 
-  const datos = await getJSON(
-    url,
-    { signal }
-  );
-
-  return comoLista(datos).map(
-    aRecursoNASA
-  );
-}
-
-/* ==========================================
-   OBTENER DETALLE DE UNA PUBLICACIÓN
-========================================== */
-
-/**
- * Consulta una publicación utilizando su fecha.
- *
- * Ejemplo:
- * Fecha: 2026-11-16
- *
- * La configuración API.detalle convierte
- * la fecha al formato requerido por NASA.
- */
-
-export async function obtenerRecursoNASA(
-  fecha,
-  { signal } = {}
-) {
-  if (!fecha) {
-    return null;
-  }
+  comprobarCancelacion(signal);
 
   try {
-    const url = `${API.base}${API.detalle(fecha)}`;
+
+    // Si el navegador está sin conexión,
+    // consultamos directamente IndexedDB.
+
+    if (!navigator.onLine) {
+
+      throw new Error(
+        "Sin conexión a internet."
+      );
+
+    }
+
+    const url = `${API.base}${API.lista}`;
 
     const datos = await getJSON(
       url,
       { signal }
     );
 
-    // Si la API devuelve un arreglo,
-    // utilizamos el primer elemento.
+    comprobarCancelacion(signal);
+
+    const publicaciones = comoLista(datos)
+      .map(aRecursoNASA);
+
+    // Guardar la lista completa.
+
+    await guardarEnCache(() =>
+      guardarListaNASA(publicaciones)
+    );
+
+    // Guardar también cada publicación por separado.
+    // Así podremos abrir sus detalles sin conexión.
+
+    await guardarEnCache(() =>
+      Promise.all(
+        publicaciones
+          .filter((publicacion) => publicacion.id)
+          .map((publicacion) =>
+            guardarDetalleNASA(
+              publicacion.id,
+              publicacion
+            )
+          )
+      )
+    );
+
+    comprobarCancelacion(signal);
+
+    console.log(
+      "SyntaxIA NASA: publicaciones obtenidas de la API."
+    );
+
+    return {
+      datos: publicaciones,
+      origen: "red"
+    };
+
+  } catch (error) {
+
+    if (
+      error.name === "AbortError" ||
+      signal?.aborted
+    ) {
+      throw error;
+    }
+
+    // Si la API falla, recuperamos la copia local.
+
+    let publicacionesGuardadas = null;
+
+    try {
+
+      publicacionesGuardadas =
+        await obtenerListaNASA();
+
+    } catch (errorCache) {
+
+      console.warn(
+        "SyntaxIA: no se pudo leer la lista local.",
+        errorCache
+      );
+
+    }
+
+    comprobarCancelacion(signal);
+
+    if (publicacionesGuardadas !== null) {
+
+      console.log(
+        "SyntaxIA NASA: publicaciones recuperadas de IndexedDB."
+      );
+
+      return {
+        datos: publicacionesGuardadas,
+        origen: "cache"
+      };
+
+    }
+
+    // Si no existe una copia local,
+    // conservamos el estado de error.
+
+    throw error;
+  }
+}
+
+/* ==========================================
+   OBTENER DETALLE DE UNA PUBLICACIÓN
+========================================== */
+
+export async function obtenerRecursoNASA(
+  fecha,
+  { signal } = {}
+) {
+
+  if (!fecha) {
+
+    return {
+      datos: null,
+      origen: "red"
+    };
+
+  }
+
+  comprobarCancelacion(signal);
+
+  try {
+
+    if (!navigator.onLine) {
+
+      throw new Error(
+        "Sin conexión a internet."
+      );
+
+    }
+
+    const url =
+      `${API.base}${API.detalle(fecha)}`;
+
+    const datos = await getJSON(
+      url,
+      { signal }
+    );
+
+    comprobarCancelacion(signal);
+
     const publicacion = Array.isArray(datos)
       ? datos[0]
       : datos;
 
     if (!publicacion) {
-      return null;
+
+      return {
+        datos: null,
+        origen: "red"
+      };
+
     }
 
-    return aRecursoNASA(publicacion);
+    const recurso =
+      aRecursoNASA(publicacion);
+
+    // Actualizar la copia local del detalle.
+
+    await guardarEnCache(() =>
+      guardarDetalleNASA(
+        fecha,
+        recurso
+      )
+    );
+
+    comprobarCancelacion(signal);
+
+    console.log(
+      "SyntaxIA NASA: detalle obtenido de la API."
+    );
+
+    return {
+      datos: recurso,
+      origen: "red"
+    };
 
   } catch (error) {
-    // Una publicación inexistente no debe
-    // provocar un fallo general en SyntaxIA.
+
+    if (
+      error.name === "AbortError" ||
+      signal?.aborted
+    ) {
+      throw error;
+    }
+
+    // Mantener el estado vacío para publicaciones
+    // que no existen en la API.
+
     if (
       error instanceof ErrorHttp &&
       error.status === 404
     ) {
-      return null;
+
+      return {
+        datos: null,
+        origen: "red"
+      };
+
     }
 
-    // Cualquier otro error se envía al hook
-    // useConsulta para mostrar ErrorCarga.
+    // Recuperar publicación desde IndexedDB.
+
+    let recursoGuardado = null;
+
+    try {
+
+      recursoGuardado =
+        await obtenerDetalleNASA(fecha);
+
+    } catch (errorCache) {
+
+      console.warn(
+        "SyntaxIA: no se pudo leer el detalle local.",
+        errorCache
+      );
+
+    }
+
+    comprobarCancelacion(signal);
+
+    if (recursoGuardado !== null) {
+
+      console.log(
+        "SyntaxIA NASA: detalle recuperado de IndexedDB."
+      );
+
+      return {
+        datos: recursoGuardado,
+        origen: "cache"
+      };
+
+    }
+
     throw error;
+
   }
 }

@@ -1,0 +1,482 @@
+
+/* ============================================================
+   SYNTAXIA | CÁMARA NASA APOD
+============================================================ */
+
+.nasa-camara-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(0, 8, 15, 0.88);
+  backdrop-filter: blur(9px);
+}
+
+/* VENTANA PRINCIPAL */
+
+.nasa-camara-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  padding: 24px;
+
+  background: linear-gradient(
+    145deg,
+    #0b293c,
+    #061827
+  );
+
+  border: 1px solid rgba(0, 200, 255, 0.3);
+  border-radius: 20px;
+
+  color: #ffffff;
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+
+  animation: nasaCamaraEntrada 0.25s ease;
+}
+
+/* ENCABEZADO */
+
+.nasa-camara-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nasa-camara-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nasa-camara-titulo svg {
+  color: #00c8ff;
+}
+
+.nasa-camara-titulo h2 {
+  margin: 0;
+
+  font-size: 21px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.nasa-camara-cerrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.06);
+  color: #a5c8dd;
+
+  cursor: pointer;
+}
+
+/* ESTADO */
+
+.nasa-camara-estado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 10px;
+  margin: 16px 0;
+
+  font-size: 12px;
+  color: #9db8cc;
+}
+
+.nasa-camara-estado .activa {
+  color: #4ade80;
+  font-weight: 700;
+}
+
+/* VISOR */
+
+.nasa-camara-visor {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  overflow: hidden;
+
+  background: #02090f;
+
+  border: 1px solid rgba(0, 200, 255, 0.15);
+  border-radius: 15px;
+}
+
+.nasa-camara-video,
+.nasa-camara-foto {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.nasa-camara-video.frontal {
+  transform: scaleX(-1);
+}
+
+/* MARCO DE CAPTURA */
+
+.nasa-camara-marco {
+  position: absolute;
+  inset: 18px;
+
+  pointer-events: none;
+}
+
+.nasa-camara-marco span {
+  position: absolute;
+
+  width: 35px;
+  height: 35px;
+
+  border-color: #22d3ee;
+  border-style: solid;
+  border-width: 0;
+}
+
+.nasa-camara-marco span:nth-child(1) {
+  top: 0;
+  left: 0;
+
+  border-top-width: 3px;
+  border-left-width: 3px;
+}
+
+.nasa-camara-marco span:nth-child(2) {
+  top: 0;
+  right: 0;
+
+  border-top-width: 3px;
+  border-right-width: 3px;
+}
+
+.nasa-camara-marco span:nth-child(3) {
+  bottom: 0;
+  left: 0;
+
+  border-bottom-width: 3px;
+  border-left-width: 3px;
+}
+
+.nasa-camara-marco span:nth-child(4) {
+  bottom: 0;
+  right: 0;
+
+  border-bottom-width: 3px;
+  border-right-width: 3px;
+}
+
+/* ESTADOS CARGANDO Y ERROR */
+
+.nasa-camara-cargando,
+.nasa-camara-error {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+  padding: 24px;
+
+  text-align: center;
+
+  background: rgba(3, 15, 24, 0.95);
+}
+
+.nasa-camara-cargando {
+  color: #7dd3fc;
+}
+
+.nasa-camara-cargando strong {
+  color: #ffffff;
+}
+
+.nasa-camara-cargando p,
+.nasa-camara-error p {
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nasa-camara-spinner {
+  animation: nasaCamaraSpin 1s linear infinite;
+}
+
+.nasa-camara-error {
+  color: #fca5a5;
+}
+
+.nasa-camara-error button {
+  padding: 10px 18px;
+
+  background: #123c50;
+
+  border: 1px solid rgba(0, 200, 255, 0.3);
+  border-radius: 8px;
+
+  color: #ffffff;
+
+  cursor: pointer;
+}
+
+/* CONTROLES */
+
+.nasa-camara-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 30px;
+  padding: 24px 0;
+}
+
+.nasa-camara-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 49px;
+  height: 49px;
+
+  border: 1px solid rgba(0, 200, 255, 0.2);
+  border-radius: 50%;
+
+  background: #123044;
+  color: #38bdf8;
+
+  cursor: pointer;
+}
+
+/* BOTÓN DE CAPTURA */
+
+.nasa-camara-disparador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+
+  padding: 6px;
+
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+}
+
+.nasa-camara-disparador span {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.nasa-camara-disparador:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+.nasa-camara-disparador:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+/* CONFIRMAR FOTOGRAFÍA */
+
+.nasa-camara-confirmacion {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 13px;
+  padding: 22px 0;
+}
+
+.nasa-camara-repetir,
+.nasa-camara-utilizar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+  padding: 13px 19px;
+
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.nasa-camara-repetir {
+  background: #123044;
+
+  border: 1px solid rgba(0, 200, 255, 0.2);
+
+  color: #9dd8cc;
+}
+
+.nasa-camara-utilizar {
+  background: linear-gradient(
+    135deg,
+    #00b9d9,
+    #0875ec
+  );
+
+  border: none;
+  color: #ffffff;
+}
+
+/* PRIVACIDAD */
+
+.nasa-camara-privacidad {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+  padding: 13px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  color: #9db8cc;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.nasa-camara-privacidad svg {
+  flex-shrink: 0;
+  color: #38bdf8;
+}
+
+/* BOTONES DESHABILITADOS */
+
+.nasa-camara-modal button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nasa-camara-modal button:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 4px;
+}
+
+/* ANIMACIONES */
+
+@keyframes nasaCamaraEntrada {
+
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}
+
+@keyframes nasaCamaraSpin {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+/* RESPONSIVE PARA CELULARES */
+
+@media (max-width: 600px) {
+
+  .nasa-camara-overlay {
+    padding: 10px;
+  }
+
+  .nasa-camara-modal {
+    padding: 16px;
+    border-radius: 15px;
+  }
+
+  .nasa-camara-titulo h2 {
+    font-size: 17px;
+  }
+
+  .nasa-camara-visor {
+    aspect-ratio: 3 / 4;
+  }
+
+  .nasa-camara-controles {
+    gap: 22px;
+  }
+
+  .nasa-camara-confirmacion {
+    flex-direction: column;
+  }
+
+  .nasa-camara-confirmacion button {
+    width: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nasa-camara-modal,
+  .nasa-camara-spinner {
+    animation: none;
+  }
+
+  .nasa-camara-disparador {
+    transition: none;
+  }
+
+}
