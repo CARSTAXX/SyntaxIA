@@ -1,0 +1,124 @@
+
+/* ==========================================
+   SYNTAXIA | AVISO DE CACHÉ NASA
+========================================== */
+
+.nasa-cache-aviso {
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  margin: 20px 0;
+  padding: 17px 20px;
+
+  background: rgba(245, 158, 11, 0.08);
+
+  border: 1px solid rgba(245, 158, 11, 0.28);
+
+  border-radius: 13px;
+
+  color: #fbbf24;
+
+  animation: nasaCacheEntrada 0.3s ease;
+
+}
+
+.nasa-cache-icono {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+
+  flex-shrink: 0;
+
+  background: rgba(245, 158, 11, 0.12);
+
+  border-radius: 11px;
+
+  color: #fbbf24;
+
+}
+
+.nasa-cache-contenido {
+
+  flex: 1;
+  min-width: 0;
+
+}
+
+.nasa-cache-contenido strong {
+
+  display: block;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  color: #fbbf24;
+
+}
+
+.nasa-cache-contenido p {
+
+  margin: 5px 0 0;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  color: #c9c4ad;
+
+}
+
+.nasa-cache-wifi {
+
+  flex-shrink: 0;
+
+  color: #fbbf24;
+
+}
+
+@keyframes nasaCacheEntrada {
+
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .nasa-cache-aviso {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .nasa-cache-icono {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nasa-cache-wifi {
+    display: none;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nasa-cache-aviso {
+    animation: none;
+  }
+
+}

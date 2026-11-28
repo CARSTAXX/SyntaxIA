@@ -1,7 +1,7 @@
 
 /* =========================================
    SYNTAXIA | CONTROLADORES NASA
-   PASO 5 - CONSUMO DE API POR CAPAS
+   ARQUITECTURA POR CAPAS + OFFLINE
 ========================================= */
 
 import { useCallback } from "react";
@@ -18,12 +18,20 @@ import {
 // =========================================
 
 export function useListaNASA() {
+
   const consultar = useCallback(
-    (signal) => listarRecursosNASA({ signal }),
+
+    (signal) =>
+      listarRecursosNASA({ signal }),
+
     []
+
   );
 
-  return useConsulta("nasa-lista", consultar);
+  return useConsulta(
+    "nasa-lista",
+    consultar
+  );
 }
 
 // =========================================
@@ -31,14 +39,26 @@ export function useListaNASA() {
 // =========================================
 
 export function useDetalleNASA(id) {
+
   const consultar = useCallback(
+
     (signal) =>
-      obtenerRecursoNASA(id, { signal }),
+      obtenerRecursoNASA(
+        id,
+        { signal }
+      ),
+
     [id]
+
   );
 
   return useConsulta(
-    id ? `nasa-detalle:${id}` : null,
+
+    id
+      ? `nasa-detalle:${id}`
+      : null,
+
     consultar
+
   );
 }
