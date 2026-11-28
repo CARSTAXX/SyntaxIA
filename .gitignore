@@ -13,6 +13,7 @@
 
 # Production build
 /build
+/dist
 
 # System files
 .DS_Store
@@ -37,6 +38,18 @@ yarn-error.log*
 firebase-debug.log
 firebase-debug.*.log
 ui-debug.log
+
+# ============================================
+# SECURITY - PRIVATE CREDENTIALS
+# ============================================
+
+*firebase-adminsdk*.json
+serviceAccountKey.json
+service-account.json
+*.pem
+*.key
+*.p12
+*.pfx
 
 # ============================================
 # HUMAN ATLAS - ORIGINAL ARCHIVES

@@ -9,3 +9,157 @@ html, body {
   font-family: 'Inter', sans-serif;
   overflow: hidden; /* Evita scrolls dobles */
 }
+
+
+/* ============================================================
+   SYNTAXIA | AVISO DE ACTUALIZACIÓN PWA
+============================================================ */
+
+.syntaxia-update-notice {
+  position: fixed;
+  right: 24px;
+  bottom: 90px;
+  z-index: 99999;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  padding: 22px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    145deg,
+    #0b263c,
+    #061827
+  );
+
+  border: 1px solid rgba(0, 200, 255, 0.3);
+  border-radius: 16px;
+
+  color: #ffffff;
+  font-family: inherit;
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+
+  animation: syntaxiaUpdateEntrada 0.35s ease both;
+}
+
+.syntaxia-update-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 12px;
+  background: rgba(0, 200, 255, 0.1);
+
+  font-size: 23px;
+}
+
+.syntaxia-update-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.syntaxia-update-content strong {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.syntaxia-update-content p {
+  margin: 7px 0 16px;
+
+  color: #9db8cc;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.syntaxia-update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.syntaxia-update-actions button {
+  padding: 10px 15px;
+
+  border-radius: 8px;
+  border: 1px solid transparent;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: filter 0.2s ease;
+}
+
+#syntaxia-update-confirm {
+  background: linear-gradient(
+    135deg,
+    #00b8d9,
+    #0865f2
+  );
+
+  color: #ffffff;
+}
+
+#syntaxia-update-cancel {
+  border-color: rgba(0, 200, 255, 0.2);
+  background: transparent;
+  color: #a5c8dd;
+}
+
+.syntaxia-update-actions button:hover {
+  filter: brightness(1.15);
+}
+
+.syntaxia-update-actions button:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+/* ANIMACIÓN */
+
+@keyframes syntaxiaUpdateEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .syntaxia-update-notice {
+    right: 16px;
+    bottom: 85px;
+    width: calc(100% - 32px);
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .syntaxia-update-notice {
+    animation: none;
+  }
+
+  .syntaxia-update-actions button {
+    transition: none;
+  }
+}
