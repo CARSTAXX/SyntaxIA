@@ -116,9 +116,10 @@ console.log("ðŸ¤– SyntaxIA ACTIVADA");
    DESARROLLO LOCAL + PRODUCCIÃ“N RAILWAY
 ================================================== */
 
+
 const db = mysql.createConnection({
 
-  host: process.env.DB_HOST || "localhost",
+  host: (process.env.DB_HOST || "localhost").trim(),
 
   port: Number(process.env.DB_PORT || 3306),
 
@@ -130,9 +131,17 @@ const db = mysql.createConnection({
 
   charset: "utf8mb4",
 
-  connectTimeout: 15000
+  connectTimeout: 15000,
+
+  ssl: process.env.DB_SSL_CA
+    ? {
+        ca: process.env.DB_SSL_CA,
+        rejectUnauthorized: true
+      }
+    : undefined
 
 });
+
 
 
 db.connect((err) => {
