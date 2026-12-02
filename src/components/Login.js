@@ -1,3 +1,4 @@
+import { BACKEND_URL } from "../config/backend";
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import logo from '../assets/logo-syntaxia.png';
@@ -14,7 +15,7 @@ const Login = () => {
 
         try {
             // Conexión al servidor de Node en el puerto 3001
-            const response = await fetch('http://localhost:3001/login', {
+            const response = await fetch(`${BACKEND_URL}/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })
