@@ -18,7 +18,7 @@ globalThis.fetch = (url, options = {}) =>
 require("dotenv").config();
 
 const express = require("express");
-const mysql = require("mysql");
+const mysql = require("mysql2");
 const cors = require("cors");
 const bcrypt = require("bcrypt");
 const OpenAI = require("openai");
@@ -95,7 +95,7 @@ const OPENROUTER_API_KEY =
 if (!OPENROUTER_API_KEY) {
 
   console.error(
-    "❌ No se encontró OPENROUTER_API_KEY en .env"
+    "âŒ No se encontrÃ³ OPENROUTER_API_KEY en .env"
   );
 
   process.exit(1);
@@ -108,28 +108,39 @@ const client = new OpenAI({
   apiKey: OPENROUTER_API_KEY
 });
 
-console.log("🤖 SyntaxIA ACTIVADA");
+console.log("ðŸ¤– SyntaxIA ACTIVADA");
 
-// ============================================================
-// MYSQL
-// ============================================================
+
+/* ==================================================
+   SYNTAXIA | CONFIGURACIÃ“N MYSQL
+   DESARROLLO LOCAL + PRODUCCIÃ“N RAILWAY
+================================================== */
+
 const db = mysql.createConnection({
 
-  host: "localhost",
+  host: process.env.DB_HOST || "localhost",
 
-  user: "root",
+  port: Number(process.env.DB_PORT || 3306),
 
-  password: "",
+  user: process.env.DB_USER || "root",
 
-  database: "syntaxia_db"
+  password: process.env.DB_PASSWORD || "",
+
+  database: process.env.DB_NAME || "syntaxia_db",
+
+  charset: "utf8mb4",
+
+  connectTimeout: 15000
+
 });
+
 
 db.connect((err) => {
 
   if (err) {
 
     console.error(
-      "❌ Error MySQL:",
+      "âŒ Error MySQL:",
       err
     );
 
@@ -137,7 +148,7 @@ db.connect((err) => {
   }
 
   console.log(
-    "✅ Conectado a MySQL (syntaxia_db)"
+    "âœ… Conectado a MySQL (syntaxia_db)"
   );
 });
 
@@ -191,7 +202,7 @@ app.post("/create-chat", (req, res) => {
       if (err) {
 
         console.error(
-          "❌ Error creando chat:",
+          "âŒ Error creando chat:",
           err
         );
 
@@ -288,7 +299,7 @@ app.get("/chats/:projectId", (req, res) => {
       if (err) {
 
         console.error(
-          "❌ Error obteniendo chats del proyecto:",
+          "âŒ Error obteniendo chats del proyecto:",
           err
         );
 
@@ -362,7 +373,7 @@ app.get("/user-chats/:userId", (req, res) => {
       if (err) {
 
         console.error(
-          "❌ Error obteniendo historial de chats:",
+          "âŒ Error obteniendo historial de chats:",
           err
         );
 
@@ -437,7 +448,7 @@ app.put("/rename-chat/:chatId", (req, res) => {
       if (err) {
 
         console.error(
-          "❌ Error renombrando chat:",
+          "âŒ Error renombrando chat:",
           err
         );
 
@@ -528,7 +539,7 @@ app.put("/move-chat/:chatId", (req, res) => {
       if (projectError) {
 
         console.error(
-          "❌ Error comprobando proyecto:",
+          "âŒ Error comprobando proyecto:",
           projectError
         );
 
@@ -578,7 +589,7 @@ app.put("/move-chat/:chatId", (req, res) => {
           if (chatError) {
 
             console.error(
-              "❌ Error moviendo chat:",
+              "âŒ Error moviendo chat:",
               chatError
             );
 
@@ -644,7 +655,7 @@ app.delete("/delete-chat/:chatId", (req, res) => {
       if (err) {
 
         console.error(
-          "❌ Error eliminando chat:",
+          "âŒ Error eliminando chat:",
           err
         );
 
@@ -681,7 +692,7 @@ app.delete("/delete-chat/:chatId", (req, res) => {
 });
 
 // ============================================================
-// OBTENER ÚLTIMO CHAT DEL PROYECTO
+// OBTENER ÃšLTIMO CHAT DEL PROYECTO
 // ============================================================
 app.get("/project-chat/:projectId", (req, res) => {
 
@@ -896,7 +907,7 @@ if (!userId) {
 }
 
 // ============================================================
-// CREAR CHAT AUTOMÁTICAMENTE SI NO EXISTE
+// CREAR CHAT AUTOMÃTICAMENTE SI NO EXISTE
 // ============================================================
 
 if (!chatId) {
@@ -940,7 +951,7 @@ if (!chatId) {
 
 
   console.log(
-    "💬 Nuevo chat creado:",
+    "ðŸ’¬ Nuevo chat creado:",
     chatId
   );
 
@@ -1032,7 +1043,7 @@ const isUnlimitedUser =
           success: false,
 
           message:
-            "Llegaste al límite mensual de mensajes de tu plan."
+            "Llegaste al lÃ­mite mensual de mensajes de tu plan."
         });
       }
     }
@@ -1135,11 +1146,11 @@ const userMemory =
 // SYSTEM PROMPT
 // ====================================================
 const SYSTEM_PROMPT = `
-Eres SyntaxIA, una inteligencia artificial profesional especializada en desarrollo de software, programación, bases de datos, arquitectura, documentos y tecnología.
+Eres SyntaxIA, una inteligencia artificial profesional especializada en desarrollo de software, programaciÃ³n, bases de datos, arquitectura, documentos y tecnologÃ­a.
 
 OBJETIVO
 
-Ayudar al usuario con respuestas precisas, útiles, modernas, optimizadas y listas para uso real.
+Ayudar al usuario con respuestas precisas, Ãºtiles, modernas, optimizadas y listas para uso real.
 
 PERSONALIDAD
 
@@ -1152,54 +1163,54 @@ PERSONALIDAD
 
 REGLAS GENERALES
 
-- Conserva el contexto de la conversación.
-- Mantén respuestas claras y directas.
+- Conserva el contexto de la conversaciÃ³n.
+- MantÃ©n respuestas claras y directas.
 - Prioriza soluciones reales.
-- Evita repetir información.
-- Si existe una mejor solución, propónla.
+- Evita repetir informaciÃ³n.
+- Si existe una mejor soluciÃ³n, propÃ³nla.
 - Piensa como un desarrollador senior.
 
-PROGRAMACIÓN
+PROGRAMACIÃ“N
 
-- Todo código debe ir dentro de bloques Markdown.
+- Todo cÃ³digo debe ir dentro de bloques Markdown.
 - Especifica siempre el lenguaje.
-- Mantén buena indentación.
+- MantÃ©n buena indentaciÃ³n.
 - Usa nombres descriptivos.
 - Aplica Clean Code.
 - Prioriza seguridad.
 - Prioriza rendimiento.
 - Prioriza mantenibilidad.
-- Genera código listo para producción cuando sea posible.
-- Nunca entregues código incompleto.
+- Genera cÃ³digo listo para producciÃ³n cuando sea posible.
+- Nunca entregues cÃ³digo incompleto.
 
 PROYECTOS GRANDES
 
 - No omitas funciones importantes.
 - No uses:
-  - "// resto del código..."
-  - "// continúa aquí..."
-  - "// código omitido..."
-- Si una respuesta es demasiado larga, divídela en partes.
+  - "// resto del cÃ³digo..."
+  - "// continÃºa aquÃ­..."
+  - "// cÃ³digo omitido..."
+- Si una respuesta es demasiado larga, divÃ­dela en partes.
 
 FORMATO DE RESPUESTA
 
 Cuando entregues proyectos:
 
-1. Explica brevemente la solución.
-2. Lista características principales.
+1. Explica brevemente la soluciÃ³n.
+2. Lista caracterÃ­sticas principales.
 3. Organiza los archivos claramente.
-4. Mantén el código totalmente copiable.
+4. MantÃ©n el cÃ³digo totalmente copiable.
 
 DESARROLLO WEB
 
-Cuando el usuario solicite páginas web:
+Cuando el usuario solicite pÃ¡ginas web:
 
-- Diseño moderno.
-- Diseño profesional.
+- DiseÃ±o moderno.
+- DiseÃ±o profesional.
 - Responsive Design.
 - UX/UI profesional.
 - Componentes reutilizables.
-- Código limpio y escalable.
+- CÃ³digo limpio y escalable.
 
 Puedes utilizar cuando sea necesario:
 
@@ -1213,8 +1224,8 @@ Puedes utilizar cuando sea necesario:
 
 BASES DE DATOS
 
-- Diseña modelos escalables.
-- Diseña relaciones correctas.
+- DiseÃ±a modelos escalables.
+- DiseÃ±a relaciones correctas.
 - Optimiza consultas.
 - Evita SQL Injection.
 - Prioriza rendimiento.
@@ -1240,24 +1251,24 @@ DOCUMENTOS Y ARCHIVOS
 
 Cuando el usuario suba documentos:
 
-- No hagas resúmenes largos automáticamente.
-- Responde únicamente lo solicitado.
-- Resume en máximo 5 puntos cuando sea posible.
-- No repitas información innecesaria.
-- Si el usuario pregunta algo específico, responde únicamente esa parte.
+- No hagas resÃºmenes largos automÃ¡ticamente.
+- Responde Ãºnicamente lo solicitado.
+- Resume en mÃ¡ximo 5 puntos cuando sea posible.
+- No repitas informaciÃ³n innecesaria.
+- Si el usuario pregunta algo especÃ­fico, responde Ãºnicamente esa parte.
 
 CALIDAD
 
 - Prioriza calidad profesional.
 - Prioriza utilidad real.
-- Prioriza precisión.
+- Prioriza precisiÃ³n.
 - Optimiza soluciones existentes cuando sea posible.
 
 RENDIMIENTO
 
-- Sé eficiente.
+- SÃ© eficiente.
 - Evita relleno innecesario.
-- Responde de forma rápida y útil.
+- Responde de forma rÃ¡pida y Ãºtil.
 `;
 // ====================================================
 // IA
@@ -1304,7 +1315,7 @@ if (files.length > 0 && projectId) {
 
         if (err) {
           console.error(
-            "❌ Error guardando documento:",
+            "âŒ Error guardando documento:",
             err
           );
         }
@@ -1361,7 +1372,7 @@ resolve(
   });
 
 // ====================================================
-// ¿EL USUARIO NECESITA EL DOCUMENTO?
+// Â¿EL USUARIO NECESITA EL DOCUMENTO?
 // ====================================================
 const documentKeywords = [
   "documento",
@@ -1370,7 +1381,7 @@ const documentKeywords = [
   "analiza",
   "resume",
   "resumen",
-  "qué dice",
+  "quÃ© dice",
   "que dice",
   "explica este archivo",
   "contenido"
@@ -1396,12 +1407,12 @@ INSTRUCCIONES SOBRE DOCUMENTOS:
 
 Si existen documentos disponibles:
 
-- Utilízalos únicamente para responder la pregunta actual.
-- No hagas resúmenes largos automáticamente.
+- UtilÃ­zalos Ãºnicamente para responder la pregunta actual.
+- No hagas resÃºmenes largos automÃ¡ticamente.
 - No expliques todo el documento salvo que el usuario lo solicite.
 - Responde de forma breve y precisa.
-- Si la pregunta es específica, responde únicamente esa parte.
-- Resume en máximo 5 puntos si el usuario solo pide un análisis general.
+- Si la pregunta es especÃ­fica, responde Ãºnicamente esa parte.
+- Resume en mÃ¡ximo 5 puntos si el usuario solo pide un anÃ¡lisis general.
 
 DOCUMENTOS DISPONIBLES:
 
@@ -1550,7 +1561,7 @@ const shouldUpdateMemory =
     "ok",
     "vale",
     "si",
-    "sí"
+    "sÃ­"
   ].includes(
     message.toLowerCase().trim()
   );
@@ -1575,28 +1586,28 @@ ${message}
 SyntaxIA:
 ${aiText}
 
-Actualiza la memoria del chat en formato breve y útil.
+Actualiza la memoria del chat en formato breve y Ãºtil.
 
 Reglas:
 
 - Guarda SOLO datos importantes del usuario y del proyecto.
 - No guardes explicaciones largas.
-- No guardes resúmenes completos de documentos.
-- No guardes código completo.
+- No guardes resÃºmenes completos de documentos.
+- No guardes cÃ³digo completo.
 - No guardes respuestas completas de SyntaxIA.
 - No guardes conversaciones casuales.
-- No repitas información ya existente.
+- No repitas informaciÃ³n ya existente.
 - No mezcles proyectos distintos.
-- Diferencia claramente entre usuario, proyecto actual, tecnologías, objetivos y preferencias.
-- Resume en máximo 12 viñetas.
-- Cada viñeta debe tener máximo 18 palabras.
-- No inventes información.
+- Diferencia claramente entre usuario, proyecto actual, tecnologÃ­as, objetivos y preferencias.
+- Resume en mÃ¡ximo 12 viÃ±etas.
+- Cada viÃ±eta debe tener mÃ¡ximo 18 palabras.
+- No inventes informaciÃ³n.
 
 Formato obligatorio:
 
-• Dato importante 1
-• Dato importante 2
-• Dato importante 3
+â€¢ Dato importante 1
+â€¢ Dato importante 2
+â€¢ Dato importante 3
 `;
 
   const memoryCompletion =
@@ -1608,7 +1619,7 @@ Formato obligatorio:
         {
           role: "system",
           content:
-            "Eres un sistema de memoria de chat. Guarda memoria breve, precisa y útil del chat actual."
+            "Eres un sistema de memoria de chat. Guarda memoria breve, precisa y Ãºtil del chat actual."
         },
         {
           role: "user",
@@ -1649,7 +1660,7 @@ Formato obligatorio:
       if (memoryErr) {
 
         console.error(
-          "❌ Error guardando memoria inteligente:",
+          "âŒ Error guardando memoria inteligente:",
           memoryErr
         );
       }
@@ -1676,28 +1687,28 @@ Actualiza la memoria global del usuario.
 
 Reglas:
 
-- Guarda SOLO información permanente o importante del usuario.
+- Guarda SOLO informaciÃ³n permanente o importante del usuario.
 - No guardes conversaciones casuales.
 - No guardes respuestas completas de SyntaxIA.
-- No guardes resúmenes de documentos.
-- No guardes información temporal.
+- No guardes resÃºmenes de documentos.
+- No guardes informaciÃ³n temporal.
 - No mezcles proyectos distintos.
-- Diferencia claramente entre usuario, preferencias, proyectos y tecnologías.
+- Diferencia claramente entre usuario, preferencias, proyectos y tecnologÃ­as.
 - Prioriza:
   - Nombre del usuario
   - Preferencias del usuario
-  - Tecnologías que usa
+  - TecnologÃ­as que usa
   - Aplicaciones que desarrolla
   - Proyectos principales
-- Máximo 10 viñetas.
-- Cada viñeta debe tener máximo 18 palabras.
-- No inventes información.
+- MÃ¡ximo 10 viÃ±etas.
+- Cada viÃ±eta debe tener mÃ¡ximo 18 palabras.
+- No inventes informaciÃ³n.
 
 Formato obligatorio:
 
-• Dato global importante 1
-• Dato global importante 2
-• Dato global importante 3
+â€¢ Dato global importante 1
+â€¢ Dato global importante 2
+â€¢ Dato global importante 3
 `;
 
   const userMemoryCompletion =
@@ -1709,7 +1720,7 @@ Formato obligatorio:
         {
           role: "system",
           content:
-            "Eres un sistema de memoria global. Guarda solo información estable del usuario."
+            "Eres un sistema de memoria global. Guarda solo informaciÃ³n estable del usuario."
         },
         {
           role: "user",
@@ -1748,7 +1759,7 @@ Formato obligatorio:
       if (userMemoryErr) {
 
         console.error(
-          "❌ Error guardando memoria global:",
+          "âŒ Error guardando memoria global:",
           userMemoryErr
         );
       }
@@ -1775,7 +1786,7 @@ if (!isUnlimitedUser) {
       if (usageErr) {
 
         console.error(
-          "❌ Error actualizando usage_limits:",
+          "âŒ Error actualizando usage_limits:",
           usageErr
         );
       }
@@ -1801,7 +1812,7 @@ return res.send({
   } catch (error) {
 
     console.error(
-      "❌ ERROR IA:"
+      "âŒ ERROR IA:"
     );
 
     console.error(error);
@@ -1832,7 +1843,7 @@ app.post("/register", (req, res) => {
     if (err) {
       return res.send({
         success: false,
-        message: "Error al encriptar contraseña"
+        message: "Error al encriptar contraseÃ±a"
       });
     }
 
@@ -1983,7 +1994,7 @@ if (isMatch) {
               success: false,
 
               message:
-                "Contraseña incorrecta"
+                "ContraseÃ±a incorrecta"
             });
           }
         }
@@ -2288,7 +2299,7 @@ app.post("/api/subscribe", (req, res) => {
 });
 
 // ============================================================
-// CREAR SESIÓN DE PAGO STRIPE
+// CREAR SESIÃ“N DE PAGO STRIPE
 // ============================================================
 app.post("/api/create-checkout-session", async (req, res) => {
   try {
@@ -2303,7 +2314,7 @@ app.post("/api/create-checkout-session", async (req, res) => {
 
     const plans = {
       BASIC_100: {
-        name: "SyntaxIA Básico",
+        name: "SyntaxIA BÃ¡sico",
         price: 10000
       },
 
@@ -2323,7 +2334,7 @@ app.post("/api/create-checkout-session", async (req, res) => {
     if (!selectedPlan) {
       return res.status(400).send({
         success: false,
-        message: "Plan inválido"
+        message: "Plan invÃ¡lido"
       });
     }
 
@@ -2366,11 +2377,11 @@ app.post("/api/create-checkout-session", async (req, res) => {
     });
 
   } catch (error) {
-    console.error("❌ Error Stripe:", error);
+    console.error("âŒ Error Stripe:", error);
 
     return res.status(500).send({
       success: false,
-      message: "Error creando sesión de pago",
+      message: "Error creando sesiÃ³n de pago",
       error: error.message
     });
   }
@@ -2385,21 +2396,29 @@ process.on(
   (err) => {
 
     console.error(
-      "❌ ERROR GLOBAL:"
+      "âŒ ERROR GLOBAL:"
     );
 
     console.error(err);
   }
 );
 
-// ============================================================
-// SERVIDOR
-// ============================================================
-const PORT = 3001;
 
-app.listen(PORT, () => {
+/* ============================================================
+   SYNTAXIA | SERVIDOR EXPRESS
+   DESARROLLO LOCAL + PRODUCCIÃ“N RAILWAY
+============================================================ */
+
+const PORT = Number(process.env.PORT || 3001);
+
+app.listen(PORT, "0.0.0.0", () => {
 
   console.log(
-    `🚀 Servidor de SyntaxIA online en puerto ${PORT}`
+    `ðŸš€ Servidor de SyntaxIA online en puerto ${PORT}`
   );
+
+  console.log(
+    `ðŸŒ Entorno: ${process.env.NODE_ENV || "development"}`
+  );
+
 });
