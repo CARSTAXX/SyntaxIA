@@ -1,70 +1,181 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# 🚀 SyntaxIA - Aplicación Web Progresiva (PWA)
 
-## Available Scripts
+## 📌 Descripción del proyecto
 
-In the project directory, you can run:
+SyntaxIA es una aplicación web progresiva que integra herramientas de inteligencia artificial y funcionalidades de exploración astronómica mediante el módulo NASA Explorer.
 
-### `npm start`
+Su propósito es ofrecer una experiencia accesible desde computadoras y dispositivos móviles, incorporando almacenamiento local, captura de fotografías y funcionalidades sin conexión a internet.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 📋 Información del proyecto
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Nombre:** SyntaxIA.
+- **Versión:** 0.1.0.
+- **Fecha de liberación en Firebase:** 2 de diciembre de 2026.
+- **Tipo de aplicación:** Progressive Web App (PWA).
+- **Rama de desarrollo:** develop_Orlando_Suarez.
 
-### `npm test`
+## 🌐 Aplicación publicada
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+**Firebase Hosting:**
 
-### `npm run build`
+https://syntaxia-1212b.web.app/
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## ⚙️ Funcionalidades principales
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Interfaz de usuario desarrollada con React.
+- Registro e inicio de sesión de usuarios.
+- Integración de herramientas de inteligencia artificial.
+- Exploración de contenido astronómico de la NASA.
+- Autenticación con Google y acceso anónimo en NASA Explorer.
+- Publicación de comentarios.
+- Acceso a la cámara del dispositivo.
+- Captura y visualización de fotografías.
+- Galería de imágenes.
+- Almacenamiento local mediante IndexedDB.
+- Persistencia de información mediante Firebase Firestore.
+- Almacenamiento de fotografías mediante Cloudinary.
+- Consulta de contenido previamente almacenado sin conexión.
+- Sincronización de información pendiente al recuperar internet con la aplicación abierta.
+- Indicadores del estado de sincronización.
+- Gestión de caché mediante Service Worker.
+- Instalación y actualización de la PWA en dispositivos compatibles.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🛠️ Tecnologías utilizadas
 
-### `npm run eject`
+| Tecnología | Función |
+|---|---|
+| React | Desarrollo del frontend |
+| JavaScript | Lógica de la aplicación |
+| Node.js | Ejecución del backend |
+| Express | Servicios y rutas del servidor |
+| MySQL | Base de datos del sistema |
+| Firebase Authentication | Autenticación de NASA Explorer |
+| Firebase Firestore | Almacenamiento de información |
+| Firebase Hosting | Publicación de la PWA |
+| IndexedDB | Almacenamiento local |
+| Service Worker | Caché y funcionamiento offline |
+| Cloudinary | Almacenamiento de fotografías |
+| NASA APOD | Contenido astronómico |
+| Railway | Alojamiento del backend y MySQL |
+| Git y GitHub | Control de versiones |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📂 Estructura del proyecto
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- `public/`: Recursos públicos, iconos y configuración PWA.
+- `src/`: Código fuente del frontend.
+- `src/components/`: Componentes de React.
+- `src/config/`: Configuración de servicios.
+- `src/services/`: Servicios y conexiones.
+- `server/`: Código fuente del backend.
+- `firebase.json`: Configuración de Firebase Hosting.
+- `package.json`: Dependencias y comandos del proyecto.
+- `README.md`: Documentación del proyecto.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 💻 Requisitos de instalación
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Node.js.
+- npm.
+- Git.
+- MySQL o XAMPP.
+- Navegador web compatible.
 
-## Learn More
+## 📥 Instalación y ejecución local
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 1. Clonar el repositorio
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+git clone https://github.com/CARSTAXX/SyntaxIA.git
+```
 
-### Code Splitting
+### 2. Acceder al proyecto
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+cd SyntaxIA
+```
 
-### Analyzing the Bundle Size
+### 3. Seleccionar la rama de desarrollo
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+git checkout develop_Orlando_Suarez
+```
 
-### Making a Progressive Web App
+### 4. Instalar las dependencias
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+npm install
+npm --prefix server install
+```
 
-### Advanced Configuration
+### 5. Configurar el entorno
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Configurar la base de datos MySQL syntaxia_db y las variables de entorno requeridas por el frontend y el backend.
 
-### Deployment
+Las credenciales y claves privadas no se incluyen en el repositorio.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### 6. Iniciar el backend
 
-### `npm run build` fails to minify
+```bash
+npm run server
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 7. Iniciar el frontend en otra terminal
+
+```bash
+npm start
+```
+
+La aplicación local estará disponible en:
+
+http://localhost:3000
+
+## 📱 Instalación de la PWA
+
+1. Abrir la URL publicada en Firebase.
+2. Acceder desde un navegador compatible.
+3. Seleccionar la opción Instalar aplicación o Añadir a pantalla de inicio.
+4. Confirmar la instalación.
+5. Abrir SyntaxIA desde el icono generado.
+
+## 🔄 Actualización de la PWA
+
+Cuando se publica una nueva versión, el Service Worker gestiona la actualización de los recursos de la aplicación.
+
+Si aparece una notificación de nueva versión disponible, seleccionar Actualizar para cargar los cambios.
+
+## 🚀 Compilación para producción
+
+```bash
+npm run build
+```
+
+## ☁️ Publicación en Firebase
+
+```bash
+firebase deploy --only hosting
+```
+
+El frontend está alojado en Firebase Hosting. El backend y la base de datos MySQL se encuentran alojados en Railway.
+
+## 🔗 Código fuente
+
+Repositorio:
+
+https://github.com/CARSTAXX/SyntaxIA
+
+Rama de desarrollo:
+
+https://github.com/CARSTAXX/SyntaxIA/tree/develop_Orlando_Suarez
+
+## 🎓 Información académica
+
+- **Institución:** Universidad Tecnológica de la Selva, sede Rayón.
+- **Materia:** Aplicaciones Web Progresivas.
+- **Docente:** Marco Antonio López Martínez.
+- **Unidad:** II. Desarrollo de aplicaciones web progresivas.
+- **Grupo:** 10.º A.
+- **Periodo:** Septiembre–diciembre de 2026.
+
+---
+
+SyntaxIA | Proyecto académico 2026
