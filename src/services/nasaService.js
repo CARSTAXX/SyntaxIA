@@ -1,5 +1,6 @@
+import { BACKEND_URL } from "../config/backend";
 
-const API_URL = "http://localhost:3001";
+const API_URL = BACKEND_URL;
 
 // ============================================================
 // OBTENER FOTOGRAFÍA ASTRONÓMICA DEL DÍA

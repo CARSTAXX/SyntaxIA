@@ -1,3 +1,4 @@
+import { BACKEND_URL } from "../config/backend";
 import React, { useEffect, useState } from "react";
 
 import "../styles/Memberships.css";
@@ -98,7 +99,7 @@ const Memberships = ({
       try {
 
         const response = await fetch(
-          `http://localhost:3001/api/user-plan/${userId}`
+          `${BACKEND_URL}/api/user-plan/${userId}`
         );
 
         const data =
@@ -166,7 +167,7 @@ const Memberships = ({
 
 
       const response = await fetch(
-        "http://localhost:3001/api/create-checkout-session",
+        `${BACKEND_URL}/api/create-checkout-session`,
         {
           method: "POST",
 

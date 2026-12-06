@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:3001";
+import { BACKEND_URL } from "../config/backend";
+const API_URL = BACKEND_URL;
 
 
 // ============================================================
